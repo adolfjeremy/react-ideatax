@@ -69,29 +69,21 @@ function Compro() {
             field: "name",
             headerName: "Name",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "email",
             headerName: "Email",
             flex: 1,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "tel",
             headerName: "Phone",
             flex: 0.5,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "company",
             headerName: "Company",
             flex: 1,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "actions",
@@ -105,8 +97,6 @@ function Compro() {
                     deleteRoute={route("photo-galery.destroy", params.row.id)}
                 />
             ),
-            headerAlign: "center",
-            align: "center",
         },
     ];
     return (

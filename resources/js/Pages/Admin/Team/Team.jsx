@@ -11,24 +11,18 @@ function Team() {
             field: "name",
             headerName: "Name",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "position",
             headerName: "Position",
             flex: 1,
             renderCell: (params) => params.row.position?.name || "-",
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "department",
             headerName: "Department",
             flex: 1,
             renderCell: (params) => params.row.department?.name_eng || "-",
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "actions",
@@ -41,8 +35,6 @@ function Team() {
                     deleteRoute={route("team.destroy", params.row.id)}
                 />
             ),
-            headerAlign: "center",
-            align: "center",
         },
     ];
     return (

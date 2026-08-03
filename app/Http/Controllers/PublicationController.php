@@ -45,15 +45,15 @@ class PublicationController extends Controller
 
     // 4. Slider Data "Latest" (Selalu di-load)
     $latestArticle = Article::select('id', "{$titleColumn} as title", 'slug', 'slug_eng', 'slug_jpn', 'photo', 'article_categories_id')
-        ->latest()->take(3)->get();
+        ->published()->latest()->take(3)->get();
 
     $latestUpdate = TaxUpdate::select('id', "{$titleColumn} as title", 'slug', 'slug_eng', 'slug_jpn', 'photo', 'tax_update_categories_id')
-        ->latest()->take(3)->get();
+        ->published()->latest()->take(3)->get();
 
     $latest = $latestArticle->merge($latestUpdate);
 
     // 5. 🔹 Query: ARTICLES (Selalu dieksekusi)
-    $articles = Article::query()
+    $articles = Article::query()->published()
         ->when($search, fn($q) => $q->where($titleColumn, 'like', "%{$search}%"))
         ->when($articleCategoryId, fn($q) => $q->where('article_categories_id', $articleCategoryId))
         ->select('id', "{$titleColumn} as title", "{$bodyColumn} as body", 'slug', 'slug_eng', 'slug_jpn', 'created_at', 'thumbnail')
@@ -65,7 +65,7 @@ class PublicationController extends Controller
     });
 
     // 6. 🔹 Query: TAX UPDATES (Selalu dieksekusi & Menggunakan Kategori yang Benar)
-    $updates = TaxUpdate::query()
+    $updates = TaxUpdate::query()->published()
         ->when($search, fn($q) => $q->where($titleColumn, 'like', "%{$search}%"))
         ->when($taxUpdateCategoryId, fn($q) => $q->where('tax_update_categories_id', $taxUpdateCategoryId)) // Fixed Bug Mismatch Category!
         ->select('id', "{$titleColumn} as title", "{$bodyColumn} as body", 'slug', 'slug_eng', 'slug_jpn', 'created_at', 'thumbnail')
@@ -77,7 +77,7 @@ class PublicationController extends Controller
     });
 
     // 7. 🔹 Query: REGULATIONS / LIBRARY (Selalu dieksekusi)
-    $regulations = Regulation::query()
+    $regulations = Regulation::query()->published()
         ->when($search, fn($q) => $q->where($titleColumn, 'like', "%{$search}%"))
         ->select('id', 'document', "{$titleColumn} as title", "{$slugColumn} as slug")
         ->latest()->paginate(10)->withQueryString();
@@ -143,7 +143,7 @@ class PublicationController extends Controller
     };
 
     // 🔹 Main Article (ambil seperlunya)
-    $item = Article::query()
+    $item = Article::query()->published()
         ->where($slugColumn, $id)
         ->select(
             'id',
@@ -163,7 +163,7 @@ class PublicationController extends Controller
         ->firstOrFail();
 
     // 🔹 Previous
-    $previousArticle = Article::query()
+    $previousArticle = Article::query()->published()
         ->where('id', '<', $item->id)
         ->select(
             'id',
@@ -175,7 +175,7 @@ class PublicationController extends Controller
         ->first();
 
     // 🔹 Next
-    $nextArticle = Article::query()
+    $nextArticle = Article::query()->published()
         ->where('id', '>', $item->id)
         ->select(
             'id',

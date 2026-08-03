@@ -92,7 +92,7 @@ function TeamEdit() {
         setValue(newValue);
     };
     return (
-        <AuthLayout sectionHeading="Edit Team">
+        <AuthLayout sectionHeading="Team / Edit">
             <div className="container">
                 <div className="row">
                     <form onSubmit={onHandleSubmit} className="col-12 border-1">

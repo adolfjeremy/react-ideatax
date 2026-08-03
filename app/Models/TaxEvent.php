@@ -23,5 +23,13 @@ class TaxEvent extends Model
         'meta_description',
         'meta_description_eng',
         'meta_description_jpn',
+        'published_at',
     ];
+
+    public function scopePublished($query)
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        });
+    }
 }

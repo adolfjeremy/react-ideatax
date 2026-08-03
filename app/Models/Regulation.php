@@ -13,6 +13,14 @@ class Regulation extends Model
         'slug', 
         'slug_eng', 
         'slug_jp', 
-        'document'
+        'document',
+        'published_at'
     ];
+
+    public function scopePublished($query)
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        });
+    }
 }

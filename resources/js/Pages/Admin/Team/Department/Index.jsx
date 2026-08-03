@@ -58,13 +58,25 @@ function Index() {
             field: "name_eng",
             headerName: "Name",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
+            headerAlign: "left",
+            align: "left",
         },
         {
             field: "order",
             headerName: "Order",
             flex: 1,
+            headerAlign: "center",
+            align: "center",
+        },
+        {
+            field: "created_at",
+            headerName: "Date Created",
+            flex: 0.5,
+            renderCell: (params) => {
+                if (!params.row.created_at) return "-";
+                const date = new Date(params.row.created_at);
+                return `${date.getDate()} ${date.toLocaleString('en-US', { month: 'short' })} ${date.getFullYear()}`;
+            },
             headerAlign: "center",
             align: "center",
         },
@@ -83,7 +95,7 @@ function Index() {
         },
     ];
     return (
-        <AuthLayout sectionHeading="Department">
+        <AuthLayout sectionHeading="Team / Department">
             <div className="container">
                 <div className="row">
                     <div className="col-12 d-flex align-items-center justify-content-between">

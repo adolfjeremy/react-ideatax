@@ -12,15 +12,11 @@ function PhotoGalery() {
             field: "title_eng",
             headerName: "Title English",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "title",
             headerName: "Title Indonesia",
             flex: 1,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "actions",
@@ -33,8 +29,6 @@ function PhotoGalery() {
                     deleteRoute={route("photo-galery.destroy", params.row.id)}
                 />
             ),
-            headerAlign: "center",
-            align: "center",
         },
     ];
     return (

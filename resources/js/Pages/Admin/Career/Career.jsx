@@ -12,15 +12,11 @@ function Career() {
             field: "title_eng",
             headerName: "Title",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "SEO_title_eng",
             headerName: "SEO Title",
             flex: 1,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "actions",
@@ -33,8 +29,6 @@ function Career() {
                     deleteRoute={route("career.destroy", params.row.id)}
                 />
             ),
-            headerAlign: "center",
-            align: "center",
         },
     ];
     return (

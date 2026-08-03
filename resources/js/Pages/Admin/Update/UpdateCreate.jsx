@@ -17,6 +17,7 @@ import a11yProps from "@/Components/a11yProps";
 import { SpinnerContext } from "@/Context/SpinnerContext";
 import { AlertContext } from "@/Context/AlertContext";
 import RichEditor from "@/Components/RichEditor";
+import ImageInput from "@/Components/ImageInput";
 function UpdateCreate() {
     const { categories } = usePage().props;
     const [value, setValue] = useState(0);
@@ -40,6 +41,7 @@ function UpdateCreate() {
         description_eng: "",
         description_jpn: "",
         tax_update_categories_id: "",
+        published_at: "",
     });
 
     const onHandleSubmit = (e) => {
@@ -68,7 +70,7 @@ function UpdateCreate() {
         setValue(newValue);
     };
     return (
-        <AuthLayout sectionHeading="Create Tax Update">
+        <AuthLayout sectionHeading="Tax Updates / Create">
             <div className="container">
                 <div className="row">
                     <form onSubmit={onHandleSubmit} className="col-12 border-1">
@@ -244,27 +246,20 @@ function UpdateCreate() {
                                     </Select>
                                 </FormControl>
                             </Box>
-                            <label htmlFor="photo">Photo</label>
-                            <TextField
+                            <ImageInput
                                 id="photo"
-                                type="file"
+                                label="Photo *"
                                 onChange={(e) =>
                                     setData("photo", e.target.files[0])
                                 }
-                                variant="outlined"
-                                sx={{ width: "100%", mt: 1, mb: 2 }}
-                                required
                             />
-                            <label htmlFor="thumbnail">thumbnail</label>
-                            <TextField
+                            
+                            <ImageInput
                                 id="thumbnail"
-                                type="file"
+                                label="Thumbnail *"
                                 onChange={(e) =>
                                     setData("thumbnail", e.target.files[0])
                                 }
-                                variant="outlined"
-                                sx={{ width: "100%", mt: 1 }}
-                                required
                             />
                             <label htmlFor="pdf">Attachment</label>
                             <TextField
@@ -274,7 +269,21 @@ function UpdateCreate() {
                                     setData("pdf", e.target.files[0])
                                 }
                                 variant="outlined"
+                                sx={{ width: "100%", mt: 1, mb: 2 }}
+                            />
+                            <label htmlFor="published_at">Scheduled Post Date (Leave blank to publish immediately)</label>
+                            <TextField
+                                id="published_at"
+                                type="datetime-local"
+                                value={data.published_at || ''}
+                                onChange={(e) =>
+                                    setData("published_at", e.target.value)
+                                }
+                                variant="outlined"
                                 sx={{ width: "100%", mt: 1 }}
+                                InputLabelProps={{
+                                    shrink: true,
+                                }}
                             />
                             <Box
                                 sx={{

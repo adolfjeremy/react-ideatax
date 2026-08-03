@@ -30,9 +30,17 @@ class Advisory extends Model
         'meta_description_eng',
         'meta_description_jpn',
         'team_id',
+        'published_at',
     ];
     public function team()
     {
         return $this->belongsTo(Team::class, "team_id", "id");
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        });
     }
 }

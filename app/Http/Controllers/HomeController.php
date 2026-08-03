@@ -93,7 +93,7 @@ class HomeController extends Controller
         };
 
         $updates = Cache::remember("home_updates_{$locale}", 3600, function () use ($titleColumn, $bodyColumn) {
-            return TaxUpdate::query()
+            return TaxUpdate::query()->published()
             ->select(
                 'id',
                 "$titleColumn as title",
@@ -115,7 +115,7 @@ class HomeController extends Controller
 
         // Cache articles and events
         $articles = Cache::remember("home_articles_{$locale}", 3600, function () use ($titleColumn, $bodyColumn) {
-            return Article::query()
+            return Article::query()->published()
             ->select(
                 'id',
                 "$titleColumn as title",
@@ -140,7 +140,7 @@ class HomeController extends Controller
         });
 
         $advisories = Cache::remember("home_advisories_{$locale}", 3600, function () use ($titleColumn, $highlightColumn, $slugColumn, $subtitleColumn) {
-            return Advisory::with('team.position')
+            return Advisory::published()->with('team.position')
             ->select(
                 'id',
                 \Illuminate\Support\Facades\DB::raw("COALESCE($titleColumn, title_eng) as title"),
@@ -157,8 +157,8 @@ class HomeController extends Controller
         });
 
         $regulations = Cache::remember("home_regulations_{$locale}", 3600, function () use ($titleColumn, $slugColumn) {
-            return Regulation::
-            select(
+            return Regulation::published()
+            ->select(
                 'id',
                 'document',
                 "$titleColumn as title",
@@ -170,7 +170,7 @@ class HomeController extends Controller
         });
 
         $events = Cache::remember('home_events', 60, function () {
-            return TaxEvent::latest()
+            return TaxEvent::published()->latest()
                 ->take(4)
                 ->select('id', 'title', 'title_eng', 'title_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo', 'created_at')
                 ->get();

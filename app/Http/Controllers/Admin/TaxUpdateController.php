@@ -17,7 +17,7 @@ class TaxUpdateController extends Controller
      */
     public function index()
     {
-        $updates = TaxUpdate::latest()->select('id', 'SEO_title_eng', 'title_eng')->get();
+        $updates = TaxUpdate::latest()->select('id', 'SEO_title_eng', 'title_eng', 'published_at', 'created_at')->get();
         return Inertia::render('Admin/Update/Update', [
             "updates" => $updates
         ]);

@@ -24,6 +24,7 @@ function Create() {
         slug: "",
         slug_eng: "",
         slug_jpn: "",
+        published_at: "",
     });
 
     const onHandleSubmit = (e) => {
@@ -52,7 +53,7 @@ function Create() {
         setValue(newValue);
     };
     return (
-        <AuthLayout sectionHeading="Create Regulation">
+        <AuthLayout sectionHeading="Library / Create">
             <div className="container">
                 <div className="row">
                     <form onSubmit={onHandleSubmit} className="col-12 border-1">
@@ -115,7 +116,21 @@ function Create() {
                                     setData("document", e.target.files[0])
                                 }
                                 variant="outlined"
+                                sx={{ width: "100%", mt: 1, mb: 2 }}
+                            />
+                            <label htmlFor="published_at">Scheduled Post Date (Leave blank to publish immediately)</label>
+                            <TextField
+                                id="published_at"
+                                type="datetime-local"
+                                value={data.published_at || ''}
+                                onChange={(e) =>
+                                    setData("published_at", e.target.value)
+                                }
+                                variant="outlined"
                                 sx={{ width: "100%", mt: 1 }}
+                                InputLabelProps={{
+                                    shrink: true,
+                                }}
                             />
                             <Box
                                 sx={{

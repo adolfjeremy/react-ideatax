@@ -10,15 +10,11 @@ function Subscribe() {
             field: "name",
             headerName: "Name",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "email",
             headerName: "Email",
             flex: 1,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "actions",
@@ -31,8 +27,6 @@ function Subscribe() {
                     deleteRoute={route("subscriber.destroy", params.row.id)}
                 />
             ),
-            headerAlign: "center",
-            align: "center",
         },
     ];
     return (

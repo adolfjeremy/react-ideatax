@@ -17,15 +17,16 @@ class TaxEventController extends Controller
     public function detail($id)
     {
         if (app()->getLocale() == "en") {
-            $item = TaxEvent::where('slug_eng', $id)->firstOrFail();
+            $item = TaxEvent::published()->where('slug_eng', $id)->firstOrFail();
         } else if (app()->getLocale() == "id") {
-            $item = TaxEvent::where('slug', $id)->firstOrFail();
+            $item = TaxEvent::published()->where('slug', $id)->firstOrFail();
         } else {
-            $item = TaxEvent::where('slug_jpn', $id)->firstOrFail();
+            $item = TaxEvent::published()->where('slug_jpn', $id)->firstOrFail();
         }
-        $events = TaxEvent::where('id', '!=', $item->id)->latest()->take(5)->get();
+        $events = TaxEvent::published()->where('id', '!=', $item->id)->latest()->take(5)->get();
 
         $articles = Article::select('id', 'title', 'title_eng', 'title_jpn', 'body', 'body_eng', 'body_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo')
+            ->published()
             ->latest()
             ->take(5)
             ->get()

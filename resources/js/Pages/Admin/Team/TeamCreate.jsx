@@ -89,7 +89,7 @@ function TeamCreate() {
         setValue(newValue);
     };
     return (
-        <AuthLayout sectionHeading="Create Team">
+        <AuthLayout sectionHeading="Team / Create">
             <div className="container">
                 <div className="row">
                     <form

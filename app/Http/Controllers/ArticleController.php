@@ -39,7 +39,7 @@ class ArticleController extends Controller
     $page = Page::select('id', 'title')->findOrFail(5);
 
     // 🔹 Latest
-    $latestArticle = Article::query()
+    $latestArticle = Article::query()->published()
         ->select(
             'id',
             "$titleColumn as title",
@@ -53,7 +53,7 @@ class ArticleController extends Controller
         ->take(3)
         ->get();
 
-    $latestUpdate = TaxUpdate::query()
+    $latestUpdate = TaxUpdate::query()->published()
         ->select(
             'id',
             "$titleColumn as title",
@@ -70,7 +70,7 @@ class ArticleController extends Controller
     $latest = $latestArticle->merge($latestUpdate);
 
     // 🔹 Articles
-    $articles = Article::query()
+    $articles = Article::query()->published()
         ->when($search, function ($query) use ($search, $titleColumn) {
             $query->where($titleColumn, 'like', '%' . $search . '%');
         })
@@ -96,7 +96,7 @@ class ArticleController extends Controller
         return $article;
     });
 
-    $updates = TaxUpdate::query()
+    $updates = TaxUpdate::query()->published()
         ->when($search, function ($query) use ($search, $titleColumn) {
             $query->where($titleColumn, 'like', '%' . $search . '%');
         })
@@ -186,7 +186,7 @@ class ArticleController extends Controller
     };
 
     // 🔹 Main Article (ambil seperlunya)
-    $item = Article::query()
+    $item = Article::query()->published()
         ->where($slugColumn, $id)
         ->select(
             'id',
@@ -206,7 +206,7 @@ class ArticleController extends Controller
         ->firstOrFail();
 
     // 🔹 Previous
-    $previousArticle = Article::query()
+    $previousArticle = Article::query()->published()
         ->where('id', '<', $item->id)
         ->select(
             'id',
@@ -218,7 +218,7 @@ class ArticleController extends Controller
         ->first();
 
     // 🔹 Next
-    $nextArticle = Article::query()
+    $nextArticle = Article::query()->published()
         ->where('id', '>', $item->id)
         ->select(
             'id',

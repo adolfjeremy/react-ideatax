@@ -27,6 +27,7 @@ class TaxUpdate extends Model
         "tax_update_categories_id",
         'user_id',
         'pdf',
+        'published_at',
     ];
 
     public function taxUpdateCategory()
@@ -44,5 +45,12 @@ class TaxUpdate extends Model
         }
 
         return $plainText;
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        });
     }
 }

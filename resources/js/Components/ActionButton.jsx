@@ -4,6 +4,7 @@ import { IconButton, Menu, MenuItem } from "@mui/material";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { SpinnerContext } from "@/Context/SpinnerContext";
 import { AlertContext } from "@/Context/AlertContext";
+import AppleConfirmDialog from "./AppleConfirmDialog";
 
 function ActionButton({
     destination,
@@ -19,6 +20,8 @@ function ActionButton({
     const { toggleSpinner } = useContext(SpinnerContext);
     const { toggleAlert } = useContext(AlertContext);
 
+    const [dialogOpen, setDialogOpen] = useState(false);
+
     const handleClick = (event) => {
         setAnchorEl(event.currentTarget);
     };
@@ -26,31 +29,36 @@ function ActionButton({
         setAnchorEl(null);
     };
 
-    const handleDelete = (e) => {
-        e.preventDefault();
-        router.delete(deleteRoute, {
-            onBefore: () => confirm("Are you sure you want to delete this?"),
-            onStart: () => {
-                toggleSpinner(true);
-            },
-            onSuccess: () => {
-                toggleSpinner(false);
-                toggleAlert(true);
-            },
-            preserveScroll: true,
-        });
+    const handleDeleteClick = () => {
+        handleClose();
+        setDialogOpen(true);
     };
-    const handleDeletePost = () =>
-        router.post(deleteRoute, {
-            onBefore: () => confirm("Are you sure you want to delete this?"),
-            onStart: () => {
-                toggleSpinner(true);
-            },
-            onSuccess: () => {
-                toggleSpinner(false);
-                toggleAlert(true);
-            },
-        });
+
+    const confirmDelete = () => {
+        setDialogOpen(false);
+        if (method === "delete") {
+            router.delete(deleteRoute, {
+                onStart: () => {
+                    toggleSpinner(true);
+                },
+                onSuccess: () => {
+                    toggleSpinner(false);
+                    toggleAlert(true);
+                },
+                preserveScroll: true,
+            });
+        } else {
+            router.post(deleteRoute, {
+                onStart: () => {
+                    toggleSpinner(true);
+                },
+                onSuccess: () => {
+                    toggleSpinner(false);
+                    toggleAlert(true);
+                },
+            });
+        }
+    };
 
     return (
         <div>
@@ -86,11 +94,17 @@ function ActionButton({
                     </MenuItem>
                 )}
                 {method == "delete" ? (
-                    <MenuItem onClick={handleDelete}>Delete</MenuItem>
+                    <MenuItem onClick={handleDeleteClick}>Delete</MenuItem>
                 ) : (
-                    <MenuItem onClick={handleDeletePost}>Delete</MenuItem>
+                    <MenuItem onClick={handleDeleteClick}>Delete</MenuItem>
                 )}
             </Menu>
+
+            <AppleConfirmDialog
+                open={dialogOpen}
+                onClose={() => setDialogOpen(false)}
+                onConfirm={confirmDelete}
+            />
         </div>
     );
 }

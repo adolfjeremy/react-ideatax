@@ -24,6 +24,7 @@ class TaxUpdateController extends Controller
 
         $page = Page::findOrFail(5);
         $latest = TaxUpdate::select('id', 'title', 'title_eng', 'title_jpn', 'body', 'body_eng', 'body_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo')
+            ->published()
             ->latest()
             ->take(5)
             ->get()
@@ -33,7 +34,7 @@ class TaxUpdateController extends Controller
                 $update->body_jpn = TaxUpdate::truncateRichText($update->body_jpn);
                 return $update;
             });
-        $updates = TaxUpdate::query()
+        $updates = TaxUpdate::query()->published()
             ->when($search, function ($query) use ($search, $titleColumn) {
                 $query->where($titleColumn, 'like', '%' . $search . '%');
             })
@@ -74,13 +75,13 @@ class TaxUpdateController extends Controller
     public function detail($id)
     {
         if (app()->getLocale() == "en") {
-            $item = TaxUpdate::where('slug_eng', $id)->with("taxUpdateCategory")->firstOrFail();
+            $item = TaxUpdate::published()->where('slug_eng', $id)->with("taxUpdateCategory")->firstOrFail();
         } else if (app()->getLocale() == "id") {
-            $item = TaxUpdate::where('slug', $id)->with("taxUpdateCategory")->firstOrFail();
+            $item = TaxUpdate::published()->where('slug', $id)->with("taxUpdateCategory")->firstOrFail();
         } else if (app()->getLocale() == "jp") {
-            $item = TaxUpdate::where('slug_jpn', $id)->with("taxUpdateCategory")->firstOrFail();
+            $item = TaxUpdate::published()->where('slug_jpn', $id)->with("taxUpdateCategory")->firstOrFail();
         } else {
-            $item = TaxUpdate::where('slug_eng', $id)->with("taxUpdateCategory")->firstOrFail();
+            $item = TaxUpdate::published()->where('slug_eng', $id)->with("taxUpdateCategory")->firstOrFail();
         }
 
         // else if(app()->getLocale() == "zh-CN"){
@@ -88,9 +89,9 @@ class TaxUpdateController extends Controller
         // }
 
         $previousArticle = TaxUpdate::select('id', 'slug', 'slug_eng', 'slug_jpn', 'title', 'title_eng', 'title_jpn')
-            ->where('id', '<', $item->id)->orderBy('id', 'desc')->first();
+            ->published()->where('id', '<', $item->id)->orderBy('id', 'desc')->first();
         $nextArticle = TaxUpdate::select('id', 'slug', 'slug_eng', 'slug_jpn', 'title', 'title_eng', 'title_jpn')
-            ->where('id', '>', $item->id)->orderBy('id', 'asc')->first();
+            ->published()->where('id', '>', $item->id)->orderBy('id', 'asc')->first();
 
         return Inertia::render('Updates/Detail/UpdateDetail', [
             "item" => $item,

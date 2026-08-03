@@ -47,7 +47,7 @@ class AdvisoryController extends Controller
             default => 'meta_description_eng',
         };
 
-        $item = Advisory::query()
+        $item = Advisory::query()->published()
             ->where(function($query) use ($slugColumn, $id) {
                 $query->where($slugColumn, $id)
                       ->orWhere('slug_eng', $id);
@@ -70,14 +70,14 @@ class AdvisoryController extends Controller
             ->firstOrFail();
 
         // 🔹 Previous
-        $previousAdvisory = Advisory::query()
+        $previousAdvisory = Advisory::query()->published()
             ->where('id', '<', $item->id)
             ->select('id', 'slug', 'slug_eng', 'slug_jpn')
             ->orderBy('id', 'desc')
             ->first();
 
         // 🔹 Next
-        $nextAdvisory = Advisory::query()
+        $nextAdvisory = Advisory::query()->published()
             ->where('id', '>', $item->id)
             ->select('id', 'slug', 'slug_eng', 'slug_jpn')
             ->orderBy('id', 'asc')

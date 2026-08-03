@@ -48,8 +48,16 @@ function ArticleCategory() {
             field: "title",
             headerName: "Title",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
+        },
+        {
+            field: "created_at",
+            headerName: "Date Created",
+            flex: 0.5,
+            renderCell: (params) => {
+                if (!params.row.created_at) return "-";
+                const date = new Date(params.row.created_at);
+                return `${date.getDate()} ${date.toLocaleString('en-US', { month: 'short' })} ${date.getFullYear()}`;
+            },
         },
         {
             field: "actions",
@@ -64,8 +72,6 @@ function ArticleCategory() {
                     )}
                 />
             ),
-            headerAlign: "center",
-            align: "center",
         },
     ];
     return (

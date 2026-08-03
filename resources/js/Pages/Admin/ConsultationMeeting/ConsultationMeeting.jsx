@@ -23,57 +23,41 @@ function ConsultationMeeting() {
             field: "name",
             headerName: "Name",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "email",
             headerName: "Email",
             flex: 0.8,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "phone",
             headerName: "Phone",
             flex: 0.5,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "company",
             headerName: "Company",
             flex: 0.8,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "inputDate",
             headerName: "Input Date",
             flex: 0.4,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "scheduleDate",
             headerName: "Schedule",
             flex: 0.4,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "serviceTitle",
             headerName: "Service Needed",
             flex: 0.6,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "description",
             headerName: "Needs",
             flex: 0.5,
-            headerAlign: "center",
-            align: "center",
         },
         {
             field: "actions",
@@ -92,8 +76,6 @@ function ConsultationMeeting() {
                     )}
                 />
             ),
-            headerAlign: "center",
-            align: "center",
         },
     ];
 

@@ -26,6 +26,7 @@ class Article extends Model
         'meta_description_eng',
         'meta_description_jpn',
         'article_categories_id',
+        'published_at',
     ];
 
     public function articleCategory()
@@ -47,5 +48,12 @@ class Article extends Model
         }
 
         return $plainText;
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        });
     }
 }

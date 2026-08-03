@@ -8,6 +8,7 @@ import a11yProps from "@/Components/a11yProps";
 import { SpinnerContext } from "@/Context/SpinnerContext";
 import { AlertContext } from "@/Context/AlertContext";
 import RichEditor from "@/Components/RichEditor";
+import ImageInput from "@/Components/ImageInput";
 
 function TaxEventEdit() {
     const { item } = usePage().props;
@@ -32,6 +33,7 @@ function TaxEventEdit() {
         meta_description_eng: item.meta_description_eng,
         meta_description_jpn: item.meta_description_jpn,
         oldPhoto: item.photo,
+        published_at: item.published_at ? item.published_at.slice(0, 16).replace(' ', 'T') : "",
         _method: "put",
     });
 
@@ -61,7 +63,7 @@ function TaxEventEdit() {
         setValue(newValue);
     };
     return (
-        <AuthLayout sectionHeading="Edit Tax Event">
+        <AuthLayout sectionHeading="Tax Event / Edit">
             <div className="container">
                 <div className="row">
                     <form onSubmit={onHandleSubmit} className="col-12 border-1">
@@ -215,15 +217,27 @@ function TaxEventEdit() {
                             />
                         </CustomTabPanel>
                         <Box px={3}>
-                            <label htmlFor="photo">Photo</label>
-                            <TextField
+                            <ImageInput
                                 id="photo"
-                                type="file"
+                                label="Photo"
+                                existingImageUrl={item.photo ? `/storage/${item.photo}` : null}
                                 onChange={(e) =>
                                     setData("photo", e.target.files[0])
                                 }
+                            />
+                            <label htmlFor="published_at">Scheduled Post Date (Leave blank to publish immediately)</label>
+                            <TextField
+                                id="published_at"
+                                type="datetime-local"
+                                value={data.published_at || ''}
+                                onChange={(e) =>
+                                    setData("published_at", e.target.value)
+                                }
                                 variant="outlined"
-                                sx={{ width: "100%", mt: 1, mb: 2 }}
+                                sx={{ width: "100%", mt: 1 }}
+                                InputLabelProps={{
+                                    shrink: true,
+                                }}
                             />
                             <Box
                                 sx={{

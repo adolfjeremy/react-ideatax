@@ -36,6 +36,7 @@ import { GiArtificialIntelligence } from "react-icons/gi";
 import Spinner from "@/Components/Spinner";
 import AlertBar from "@/Components/AlertBar";
 import { MdLibraryBooks } from "react-icons/md";
+import Logo from "@/assets/images/logo.png";
 
 const drawerWidth = 240;
 
@@ -65,15 +66,35 @@ function AuthLayout({ children, sectionHeading }) {
 
     const drawer = (
         <div>
-            <Toolbar />
+            <Toolbar
+                sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    py: 2,
+                }}
+            >
+                <img src={Logo} alt="Ideatax Logo" style={{ maxWidth: "80%", maxHeight: "40px", objectFit: "contain" }} />
+            </Toolbar>
             <Divider />
             <List
                 sx={{
-                    ".active": {
-                        backgroundColor: "rgba(0, 0, 0, 0.04)",
+                    px: 1, // Padding inside list so active state doesn't touch edges
+                    ".active .MuiListItemButton-root": {
+                        backgroundColor: "rgba(0, 122, 255, 0.1)", // Subtle primary color
+                        color: "#007AFF", // Primary text color
+                        borderRadius: "8px",
+                    },
+                    ".active .MuiListItemIcon-root": {
+                        color: "#007AFF", // Icon color matches
+                    },
+                    ".MuiListItemButton-root": {
+                        borderRadius: "8px",
+                        mb: 0.5, // Small gap between items
                     },
                     a: {
                         color: theme.palette.text.primary,
+                        textDecoration: "none",
                     },
                 }}
             >
@@ -392,6 +413,7 @@ function AuthLayout({ children, sectionHeading }) {
                     p: 3,
                     width: { sm: `calc(100% - ${drawerWidth}px)` },
                     minHeight: "100vh",
+                    backgroundColor: theme.palette.background.default,
                 }}
             >
                 <Toolbar />
