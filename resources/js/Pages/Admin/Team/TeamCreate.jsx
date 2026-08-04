@@ -90,12 +90,12 @@ function TeamCreate() {
     };
     return (
         <AuthLayout sectionHeading="Team / Create">
-            <div className="container">
-                <div className="row">
+            <div className="w-100">
+                <div className="w-100 m-0">
                     <form
                         onSubmit={onHandleSubmit}
                         encType="multipart/form-data"
-                        className="col-12 border-1"
+                        className="w-100"
                     >
                         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                             <Tabs

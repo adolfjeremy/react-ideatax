@@ -76,9 +76,9 @@ function ArticleEdit() {
     };
     return (
         <AuthLayout sectionHeading="Articles / Edit">
-            <div className="container">
-                <div className="row">
-                    <form onSubmit={onHandleSubmit} className="col-12 border-1">
+            <div className="w-100">
+                <div className="w-100 m-0">
+                    <form onSubmit={onHandleSubmit} className="w-100">
                         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                             <Tabs
                                 value={value}
