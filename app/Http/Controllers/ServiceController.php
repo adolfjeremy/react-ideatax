@@ -39,4 +39,9 @@ class ServiceController extends Controller
             'item' => $item,
         ]);
     }
+
+    public function transferPricing()
+    {
+        return Inertia::render('Services/TransferPricing/TransferPricing');
+    }
 }

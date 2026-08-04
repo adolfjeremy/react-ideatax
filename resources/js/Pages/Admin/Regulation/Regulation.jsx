@@ -43,8 +43,15 @@ function Regulation() {
             headerName: "Date Created",
             flex: 0.5,
             renderCell: (params) => {
+                if (params.row.published_at) {
+                    const date = new Date(params.row.published_at);
+                    return `${date.getDate()} ${date.toLocaleString('id-ID', { month: 'short' })} ${date.getFullYear()}`;
+                }
+                if (!params.row.created_at) return "-";
                 const date = new Date(params.row.created_at);
-                return `${date.getDate()} ${date.toLocaleString('en-US', { month: 'short' })} ${date.getFullYear()}`;
+                const hours = date.getHours().toString().padStart(2, '0');
+                const minutes = date.getMinutes().toString().padStart(2, '0');
+                return `${date.getDate()} ${date.toLocaleString('id-ID', { month: 'short' })} ${date.getFullYear()} ${hours}:${minutes}`;
             },
         },
         {
