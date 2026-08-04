@@ -27,7 +27,7 @@ export default function RegulationList({ regulations }) {
                         marginTop: 1
                     }}>
                         {regulation.published_at 
-                            ? formatDate(regulation.published_at, true) 
+                            ? formatDate(regulation.published_at) 
                             : formatDate(regulation.created_at)}
                     </Typography>
                     <hr style={{

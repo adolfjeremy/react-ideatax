@@ -62,7 +62,7 @@ function ArticleHeroSlider({ datas, t, theme, locale, checkLang }) {
                                         fontSize: "1.5rem",
                                     },
                                 }}>
-                                    {item.published_at ? formatDate(item.published_at, true) : formatDate(item.created_at)}
+                                    {item.published_at ? formatDate(item.published_at) : formatDate(item.created_at)}
                                 </Typography>
                                 <Typography
                                     sx={{

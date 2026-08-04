@@ -108,7 +108,7 @@ export default function AdvisoryItem({ advisory, image, position, name, title, h
                         }
                     }}>
                         {advisory?.published_at 
-                            ? formatDate(advisory.published_at, true) 
+                            ? formatDate(advisory.published_at) 
                             : formatDate(advisory?.created_at)}
                     </Typography>
                 </Box>

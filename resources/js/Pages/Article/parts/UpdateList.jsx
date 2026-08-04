@@ -17,7 +17,7 @@ function UpdateList({ updates, locale, theme }) {
                     date={item.created_at}
                     dateString={
                         item.published_at 
-                            ? formatDate(item.published_at, true) 
+                            ? formatDate(item.published_at) 
                             : formatDate(item.created_at)
                     }
                     route={checkLang(
