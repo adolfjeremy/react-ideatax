@@ -25,7 +25,7 @@ class TaxEventController extends Controller
         }
         $events = TaxEvent::published()->where('id', '!=', $item->id)->latest()->take(5)->get();
 
-        $articles = Article::select('id', 'title', 'title_eng', 'title_jpn', 'body', 'body_eng', 'body_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo')
+        $articles = Article::select('id', 'title', 'title_eng', 'title_jpn', 'body', 'body_eng', 'body_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo', 'created_at', 'published_at')
             ->published()
             ->latest()
             ->take(5)

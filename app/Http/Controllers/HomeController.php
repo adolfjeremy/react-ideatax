@@ -102,6 +102,7 @@ class HomeController extends Controller
                 'slug_eng',
                 'slug_jpn',
                 'created_at',
+                'published_at',
                 'thumbnail'
             )
             ->latest()
@@ -124,6 +125,7 @@ class HomeController extends Controller
                 'slug_eng',
                 'slug_jpn',
                 'created_at',
+                'published_at',
                 'thumbnail'
             )
             ->latest()
@@ -149,7 +151,9 @@ class HomeController extends Controller
                 'slug_eng',
                 'slug_jpn',
                 \Illuminate\Support\Facades\DB::raw("COALESCE($subtitleColumn, subtitle_eng) as subtitle"),
-                'team_id'
+                'team_id',
+                'created_at',
+                'published_at'
             )
             ->latest()
             ->take(6)
@@ -163,6 +167,8 @@ class HomeController extends Controller
                 'document',
                 "$titleColumn as title",
                 "$slugColumn as slug",
+                'created_at',
+                'published_at'
             )
             ->latest()
             ->take(10)
@@ -172,7 +178,7 @@ class HomeController extends Controller
         $events = Cache::remember('home_events', 60, function () {
             return TaxEvent::published()->latest()
                 ->take(4)
-                ->select('id', 'title', 'title_eng', 'title_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo', 'created_at')
+                ->select('id', 'title', 'title_eng', 'title_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo', 'created_at', 'published_at')
                 ->get();
         });
 

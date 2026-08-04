@@ -62,7 +62,8 @@ class AdvisoryController extends Controller
                 'slug_eng',
                 'slug_jpn',
                 'team_id',
-                'created_at'
+                'created_at',
+                'published_at'
             )
             ->with(['team' => function($q) {
                 $q->select('id', 'name', 'position_id', 'profile_picture')->with('position:id,name_eng');

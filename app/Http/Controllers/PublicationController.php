@@ -44,10 +44,10 @@ class PublicationController extends Controller
     $page = Page::findOrFail(5);
 
     // 4. Slider Data "Latest" (Selalu di-load)
-    $latestArticle = Article::select('id', "{$titleColumn} as title", 'slug', 'slug_eng', 'slug_jpn', 'photo', 'article_categories_id')
+    $latestArticle = Article::select('id', "{$titleColumn} as title", 'slug', 'slug_eng', 'slug_jpn', 'photo', 'article_categories_id', 'created_at', 'published_at')
         ->published()->latest()->take(3)->get();
 
-    $latestUpdate = TaxUpdate::select('id', "{$titleColumn} as title", 'slug', 'slug_eng', 'slug_jpn', 'photo', 'tax_update_categories_id')
+    $latestUpdate = TaxUpdate::select('id', "{$titleColumn} as title", 'slug', 'slug_eng', 'slug_jpn', 'photo', 'tax_update_categories_id', 'created_at', 'published_at')
         ->published()->latest()->take(3)->get();
 
     $latest = $latestArticle->merge($latestUpdate);
@@ -56,7 +56,7 @@ class PublicationController extends Controller
     $articles = Article::query()->published()
         ->when($search, fn($q) => $q->where($titleColumn, 'like', "%{$search}%"))
         ->when($articleCategoryId, fn($q) => $q->where('article_categories_id', $articleCategoryId))
-        ->select('id', "{$titleColumn} as title", "{$bodyColumn} as body", 'slug', 'slug_eng', 'slug_jpn', 'created_at', 'thumbnail')
+        ->select('id', "{$titleColumn} as title", "{$bodyColumn} as body", 'slug', 'slug_eng', 'slug_jpn', 'created_at', 'published_at', 'thumbnail')
         ->latest()->paginate(9)->withQueryString();
 
     $articles->through(function ($article) {
@@ -68,7 +68,7 @@ class PublicationController extends Controller
     $updates = TaxUpdate::query()->published()
         ->when($search, fn($q) => $q->where($titleColumn, 'like', "%{$search}%"))
         ->when($taxUpdateCategoryId, fn($q) => $q->where('tax_update_categories_id', $taxUpdateCategoryId)) // Fixed Bug Mismatch Category!
-        ->select('id', "{$titleColumn} as title", "{$bodyColumn} as body", 'slug', 'slug_eng', 'slug_jpn', 'created_at', 'thumbnail')
+        ->select('id', "{$titleColumn} as title", "{$bodyColumn} as body", 'slug', 'slug_eng', 'slug_jpn', 'created_at', 'published_at', 'thumbnail')
         ->latest()->paginate(9)->withQueryString();
 
     $updates->through(function ($update) {
@@ -79,7 +79,7 @@ class PublicationController extends Controller
     // 7. 🔹 Query: REGULATIONS / LIBRARY (Selalu dieksekusi)
     $regulations = Regulation::query()->published()
         ->when($search, fn($q) => $q->where($titleColumn, 'like', "%{$search}%"))
-        ->select('id', 'document', "{$titleColumn} as title", "{$slugColumn} as slug")
+        ->select('id', 'document', "{$titleColumn} as title", "{$slugColumn} as slug", 'created_at', 'published_at')
         ->latest()->paginate(10)->withQueryString();
 
     // 8. Data Master Kategori untuk Dropdown Pemilih

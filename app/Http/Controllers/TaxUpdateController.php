@@ -23,7 +23,7 @@ class TaxUpdateController extends Controller
         };
 
         $page = Page::findOrFail(5);
-        $latest = TaxUpdate::select('id', 'title', 'title_eng', 'title_jpn', 'body', 'body_eng', 'body_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo')
+        $latest = TaxUpdate::select('id', 'title', 'title_eng', 'title_jpn', 'body', 'body_eng', 'body_jpn', 'slug', 'slug_eng', 'slug_jpn', 'photo', 'created_at', 'published_at')
             ->published()
             ->latest()
             ->take(5)
@@ -41,7 +41,7 @@ class TaxUpdateController extends Controller
             ->when($categoryId, function ($query, $categoryId) {
                 $query->where('tax_update_categories_id', $categoryId);
             })
-            ->select('id', 'title', 'title_eng', 'title_jpn', 'body', 'body_eng', 'body_jpn', 'slug', 'slug_eng', 'slug_jpn', 'thumbnail')
+            ->select('id', 'title', 'title_eng', 'title_jpn', 'body', 'body_eng', 'body_jpn', 'slug', 'slug_eng', 'slug_jpn', 'thumbnail', 'created_at', 'published_at')
             ->latest()
             ->paginate(9)
             ->withQueryString();

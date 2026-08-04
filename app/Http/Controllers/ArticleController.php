@@ -47,7 +47,9 @@ class ArticleController extends Controller
             'slug_eng',
             'slug_jpn',
             'photo',
-            'article_categories_id'
+            'article_categories_id',
+            'created_at',
+            'published_at'
         )
         ->latest()
         ->take(3)
@@ -61,7 +63,9 @@ class ArticleController extends Controller
             'slug_eng',
             'slug_jpn',
             'photo',
-            'tax_update_categories_id'
+            'tax_update_categories_id',
+            'created_at',
+            'published_at'
         )
         ->latest()
         ->take(3)
@@ -85,6 +89,7 @@ class ArticleController extends Controller
             'slug_eng',
             'slug_jpn',
             'created_at',
+            'published_at',
             'thumbnail'
         )
         ->latest()
@@ -111,6 +116,7 @@ class ArticleController extends Controller
             'slug_eng',
             'slug_jpn',
             'created_at',
+            'published_at',
             'thumbnail'
         )
         ->latest()
