@@ -77,6 +77,7 @@ Route::get('/our-service/tax-refund-assistance', [TaxRefundController::class, 'i
 Route::get('/our-service/sp2dk-assistance', [Sp2dkController::class, 'index'])->name('sp2dk');
 Route::get('/our-service/tax-planning', [TaxPlanningController::class, 'index'])->name('tax-planning');
 Route::get('/our-service/authorized-economic-operator', [AEOController::class, 'index'])->name('aeo');
+Route::get('/our-service/transfer-pricing-documentation', [ServiceController::class, 'transferPricing'])->name('transfer-pricing');
 
 Route::get('/publications', [PublicationController::class, 'index'])->name('publications');
 // Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
@@ -110,6 +111,7 @@ Route::prefix('id')
         Route::get('/our-service/pendampingan-surat-permintaan-penjelasan-data-danatau-informasi-sp2dk', [Sp2dkController::class, 'index'])->name('sp2dk.id');
         Route::get('/our-service/perencanaan-pajak', [TaxPlanningController::class, 'index'])->name('tax-planning.id');
         Route::get('/our-service/authorized-economic-operator', [AEOController::class, 'index'])->name('aeo.id');
+        Route::get('/our-service/transfer-pricing-documentation', [ServiceController::class, 'transferPricing'])->name('transfer-pricing.id');
 
 
         // Route::get('/articles', [ArticleController::class, 'index'])->name('articles.id');
@@ -141,6 +143,7 @@ Route::prefix('jp')
         Route::get('/our-service/sp2dkdui-ying-zhi-yuan', [Sp2dkController::class, 'index'])->name('sp2dk.jp');
         Route::get('/our-service/tax-planning', [TaxPlanningController::class, 'index'])->name('tax-planning.jp');
         Route::get('/our-service/authorized-economic-operator', [AEOController::class, 'index'])->name('aeo.jp');
+        Route::get('/our-service/transfer-pricing-documentation', [ServiceController::class, 'transferPricing'])->name('transfer-pricing.jp');
 
         // Route::get('/articles', [ArticleController::class, 'index'])->name('articles.jp');
         Route::get('/articles/{slug_jpn}', [ArticleController::class, 'detail'])->name('article-detail.jp');
@@ -170,6 +173,7 @@ Route::prefix('zh-CN')
         Route::get('/our-service/年度企业和个人SPT申报服务', [TaxReportController::class, 'index'])->name('tax-report.ch');
         Route::get('/our-service/sp2dk-assistance', [Sp2dkController::class, 'index'])->name('sp2dk.ch');
         Route::get('/our-service/tax-planning', [TaxPlanningController::class, 'index'])->name('tax-planning.ch');
+        Route::get('/our-service/transfer-pricing-documentation', [ServiceController::class, 'transferPricing'])->name('transfer-pricing.ch');
         Route::get('/our-service/authorized-economic-operator', [AEOController::class, 'index'])->name('aeo.ch');
 
         // Route::get('/articles', [ArticleController::class, 'index'])->name('articles.ch');
