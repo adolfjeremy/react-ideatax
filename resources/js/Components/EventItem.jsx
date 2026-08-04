@@ -1,7 +1,7 @@
 import { Link, useTheme, Typography } from "@mui/material";
 import formatDate from "@/utils/formatDate";
 
-function EventItem({ route, date, title, image }) {
+function EventItem({ route, date, title, image, dateString }) {
     const theme = useTheme();
     return (
         <Link
@@ -37,7 +37,7 @@ function EventItem({ route, date, title, image }) {
                     },
                 }}
             >
-                {formatDate(date)}
+                {dateString || formatDate(date)}
             </Typography>
             <Typography
                 as="h3"

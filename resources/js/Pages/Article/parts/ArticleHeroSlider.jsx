@@ -3,6 +3,7 @@ import OrangeButton from "@/Components/OrangeButton";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import renderTitle from "@/utils/renderTitle";
+import formatDate from "@/utils/formatDate";
 
 function ArticleHeroSlider({ datas, t, theme, locale, checkLang }) {
     const [emblaRef] = useEmblaCarousel({ loop: true }, [Autoplay()]);
@@ -49,6 +50,20 @@ function ArticleHeroSlider({ datas, t, theme, locale, checkLang }) {
                                     gap: 2,
                                 }}
                             >
+                                <Typography sx={{
+                                    color: theme.palette.custom.yellow,
+                                    fontSize: "1rem",
+                                    fontWeight: 700,
+                                    mb: 1,
+                                    [theme.breakpoints.up("md")]: {
+                                        fontSize: "1.25rem",
+                                    },
+                                    [theme.breakpoints.up("lg")]: {
+                                        fontSize: "1.5rem",
+                                    },
+                                }}>
+                                    {item.published_at ? formatDate(item.published_at, true) : formatDate(item.created_at)}
+                                </Typography>
                                 <Typography
                                     sx={{
                                         color: theme.palette.custom.white,

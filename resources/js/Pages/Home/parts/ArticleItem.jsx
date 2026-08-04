@@ -1,7 +1,7 @@
 import { Box, Link, Typography, useTheme } from "@mui/material";
 import formatDate from "@/utils/formatDate";
 
-export default function ArticleItem({image, title, description, date, route, idx, type="Article"}) {
+export default function ArticleItem({image, title, description, date, route, idx, type="Article", dateString}) {
     const theme = useTheme();
     return (
         <Box sx={{
@@ -38,7 +38,7 @@ export default function ArticleItem({image, title, description, date, route, idx
                     [theme.breakpoints.down("md")]: {
                         fontSize: "0.375rem",
                     },
-                    }}>{formatDate(date)}</Typography>
+                    }}>{dateString || formatDate(date)}</Typography>
                     <Typography sx={{
                     fontWeight: 700,
                     fontSize: "1.25rem",

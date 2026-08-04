@@ -606,7 +606,8 @@ function Home() {
                                         item.title,
                                         item.title_jpn
                                     )}
-                                    date={formatDate(item.created_at, true)}
+                                    date={item.created_at}
+                                    dateString={item.published_at ? formatDate(item.published_at, true) : formatDate(item.created_at)}
                                 />
                                 </Suspense>
                             ))

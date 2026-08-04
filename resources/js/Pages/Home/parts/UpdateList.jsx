@@ -1,6 +1,7 @@
 import {Typography, useTheme, Box} from "@mui/material"
 import ArticleItem from "./ArticleItem"
 import checkLang from "@/utils/checkLang";
+import formatDate from "@/utils/formatDate";
 
 export default function UpdateList({data, t, locale}) {
     const theme = useTheme();
@@ -38,7 +39,7 @@ export default function UpdateList({data, t, locale}) {
                     }}>
                         {
                         data.map((item, idx) => (
-                            <ArticleItem key={item.id} image={item.thumbnail} title={item.title} description={item.body} date={item.created_at} idx={idx} type="Updates" route={checkLang(
+                            <ArticleItem key={item.id} image={item.thumbnail} title={item.title} description={item.body} date={item.created_at} dateString={item.published_at ? formatDate(item.published_at, true) : formatDate(item.created_at)} idx={idx} type="Updates" route={checkLang(
                         locale,
                         route("update-detail", item.slug_eng),
                         route("update-detail.id", item.slug),

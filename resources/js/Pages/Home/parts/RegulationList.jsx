@@ -1,4 +1,5 @@
-import { Box, Link, useTheme } from "@mui/material";
+import { Box, Link, Typography, useTheme } from "@mui/material";
+import formatDate from "@/utils/formatDate";
 
 export default function RegulationList({ regulations }) {
     const theme = useTheme();
@@ -20,6 +21,15 @@ export default function RegulationList({ regulations }) {
                             fontSize: "1rem",
                         },
                     }}>{regulation.title}</Link>
+                    <Typography sx={{
+                        color: theme.palette.custom.yellow,
+                        fontSize: "0.875rem",
+                        marginTop: 1
+                    }}>
+                        {regulation.published_at 
+                            ? formatDate(regulation.published_at, true) 
+                            : formatDate(regulation.created_at)}
+                    </Typography>
                     <hr style={{
                         height: "1px",
                         widht: "100%",

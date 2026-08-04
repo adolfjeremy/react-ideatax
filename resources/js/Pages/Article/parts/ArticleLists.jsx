@@ -1,6 +1,7 @@
 // import ArticleItem from "../ArticleItem";
 import TruncateRichText from "@/Components/TruncateRichText";
 import checkLang from "@/utils/checkLang";
+import formatDate from "@/utils/formatDate";
 import ArticleItem from "../../Home/parts/ArticleItem"
 
 function ArticleLists({ articles, locale, theme }) {
@@ -14,6 +15,11 @@ function ArticleLists({ articles, locale, theme }) {
                     image={item.thumbnail}
                     description={item.body}
                     date={item.created_at}
+                    dateString={
+                        item.published_at 
+                            ? formatDate(item.published_at, true) 
+                            : formatDate(item.created_at)
+                    }
                     route={checkLang(
                         locale,
                         route("article-detail", item.slug_eng),

@@ -3,6 +3,7 @@ import RichText from "@/Components/RichText";
 import truncate from "truncate-html";
 import { Link, usePage } from "@inertiajs/react";
 import checkLang from "@/utils/checkLang";
+import formatDate from "@/utils/formatDate";
 
 export default function AdvisoryItem({ advisory, image, position, name, title, highlight }) {
     const theme = useTheme();
@@ -98,6 +99,18 @@ export default function AdvisoryItem({ advisory, image, position, name, title, h
                             lineHeight: "15px !"
                         }
                     }}>{title}</Typography>
+                    <Typography sx={{
+                        color: theme.palette.custom.yellow,
+                        fontSize: "0.875rem",
+                        marginTop: 1,
+                        [theme.breakpoints.down("md")]: {
+                            fontSize: "0.5rem",
+                        }
+                    }}>
+                        {advisory?.published_at 
+                            ? formatDate(advisory.published_at, true) 
+                            : formatDate(advisory?.created_at)}
+                    </Typography>
                 </Box>
                 <Box sx={{
                     ".rich_container h3, .rich_container h4": {
