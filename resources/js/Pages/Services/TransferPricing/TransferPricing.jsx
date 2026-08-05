@@ -1,3 +1,4 @@
+import React, { lazy, Suspense } from "react";
 import {
     Box,
     Typography,
@@ -6,6 +7,7 @@ import {
     Link,
     useMediaQuery,
     Grid,
+    Skeleton,
 } from "@mui/material";
 import { usePage } from "@inertiajs/react";
 import Guest from "@/Layout/Guest";
@@ -14,23 +16,25 @@ import CustomBreadcrumb from "@/Components/CustomBreadcrumb";
 
 // Icons
 import {
-    MdOutlineDescription,
-    MdOutlineAttachMoney,
-    MdOutlineSearch,
-    MdOutlineAccessTime
-} from "react-icons/md";
+    FiFile,
+    FiDollarSign,
+    FiSearch,
+    FiClock
+} from "react-icons/fi";
 
 // Images
 import globe from "@/assets/images/transfer-pricing/globe.png";
 import team from "@/assets/images/transfer-pricing/team.png";
 import heroImage from "@/assets/images/transfer-pricing-hero.png";
+import documentationImg from "@/assets/images/documentation-img.png";
 
 // Components
 import { AwardCarousel } from "@/Pages/Home/parts/AwardCarousel";
+const OurTeamSlider = lazy(() => import("@/Pages/Home/parts/OurTeamSlider"));
 
 function TransferPricing() {
     const theme = useTheme();
-    const { locale } = usePage().props;
+    const { locale, departments = [] } = usePage().props;
     const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
 
     const routeId = route("transfer-pricing.id");
@@ -73,69 +77,76 @@ function TransferPricing() {
                         <div className="col-12 col-md-6 mb-5 mb-md-0">
                             <Typography
                                 sx={{
-                                    color: "#1a1a1a",
-                                    fontSize: { xs: "1.2rem", md: "1.8rem" },
-                                    fontWeight: 500,
-                                    mb: 0,
+                                    fontFamily: '"Lato", sans-serif',
+                                    color: "#111",
+                                    fontSize: { xs: "1.4rem", md: "1.8rem" },
+                                    fontWeight: 400,
+                                    mb: 1,
                                 }}
                             >
                                 {checkLang(
                                     locale,
                                     "Accurate and Compliant",
-                                    "Akurat dan Patuh"
+                                    "Dokumentasi Transfer Pricing"
                                 )}
                             </Typography>
                             <Typography
                                 sx={{
+                                    fontFamily: '"Lato", sans-serif',
                                     color: "#000",
-                                    fontSize: { xs: "2.5rem", md: "4rem" },
+                                    fontSize: { xs: "2.5rem", md: "3.5rem" },
                                     fontWeight: 700,
                                     lineHeight: 1.1,
-                                    mb: 2,
+                                    letterSpacing: "-1px",
+                                    mb: 3,
                                 }}
                             >
                                 {checkLang(
                                     locale,
-                                    <>Transfer Pricing <br /> Documentation</>,
-                                    <>Dokumentasi <br /> Transfer Pricing</>
+                                    "Transfer Pricing Documentation",
+                                    "yang Akurat dan Patuh"
                                 )}
                             </Typography>
                             <Typography
                                 sx={{
+                                    fontFamily: '"Lato", sans-serif',
                                     color: "#555",
                                     fontSize: { xs: "0.9rem", md: "1rem" },
                                     mb: 4,
-                                    maxWidth: "450px",
+                                    maxWidth: "500px",
                                     lineHeight: 1.6,
                                 }}
                             >
                                 {checkLang(
                                     locale,
                                     "We are ready to help you prepare transfer pricing documentation that aligns with current tax regulations.",
-                                    "Kami siap membantu Anda menyusun dokumentasi transfer pricing yang sesuai dengan ketentuan perpajakan yang berlaku."
+                                    "Kami siap membantu penyusunan dokumentasi transfer pricing yang sesuai dengan ketentuan perpajakan yang berlaku."
                                 )}
                             </Typography>
                             <Button
                                 variant="contained"
                                 href={route("contact")}
                                 sx={{
+                                    fontFamily: '"Lato", sans-serif',
                                     bgcolor: "#ffffff",
                                     color: "#000",
                                     borderRadius: "30px",
                                     px: 5,
                                     py: 1.5,
                                     textTransform: "none",
-                                    fontWeight: "bold",
-                                    boxShadow: "0 5px 15px rgba(0,0,0,0.1)",
+                                    fontWeight: 600,
+                                    fontSize: "1rem",
+                                    boxShadow: "0 10px 25px rgba(0,0,0,0.05)",
                                     "&:hover": {
-                                        bgcolor: "#f5f5f5",
+                                        bgcolor: "#fafafa",
+                                        boxShadow: "0 15px 35px rgba(0,0,0,0.1)",
                                     },
                                 }}
                             >
                                 {checkLang(
                                     locale,
-                                    "Consult Now",
-                                    "Konsultasi Sekarang"
+                                    "Consultation Now",
+                                    "Consultation Now"
                                 )}
                             </Button>
                         </div>
@@ -230,160 +241,210 @@ function TransferPricing() {
                 <div className="container">
                     <Box
                         sx={{
-                            backgroundImage: `url(${globe})`,
+                            backgroundImage: `url(${documentationImg})`,
                             backgroundSize: "cover",
                             backgroundPosition: "center",
                             borderRadius: "20px",
                             overflow: "hidden",
                             position: "relative",
-                            minHeight: "400px",
+                            minHeight: "450px",
                             display: "flex",
                             alignItems: "center",
+                            p: { xs: 3, md: 6 },
                         }}
                     >
-                        <Box
-                            sx={{
-                                position: "absolute",
-                                inset: 0,
-                                bgcolor: "rgba(10, 25, 47, 0.7)",
-                            }}
-                        />
-                        <Box sx={{ position: "relative", zIndex: 1, p: { xs: 4, md: 8 }, maxWidth: "600px" }}>
-                            <Box
-                                sx={{
-                                    bgcolor: "rgba(255, 255, 255, 0.1)",
-                                    backdropFilter: "blur(10px)",
-                                    borderRadius: "20px",
-                                    p: 4,
-                                    border: "1px solid rgba(255, 255, 255, 0.2)",
-                                }}
-                            >
-                                <Typography variant="h4" sx={{ color: "white", fontWeight: "bold", mb: 2 }}>
-                                    {checkLang(
-                                        locale,
-                                        "Transfer Pricing Documentation",
-                                        "Dokumentasi Transfer Pricing"
-                                    )}
-                                </Typography>
-                                <Typography sx={{ color: "#d1d5db", mb: 4 }}>
-                                    {checkLang(
-                                        locale,
-                                        "Is more than just a requirement for compliance. Proper documentation helps your company manage tax risks, substantiate business decisions on pricing, and mitigates potential future disputes.",
-                                        "Bukan sekadar pemenuhan kewajiban administrasi. Penyusunan yang tepat akan membantu perusahaan mengelola risiko pajak, menjustifikasi penentuan harga wajar, serta meminimalkan potensi sengketa di kemudian hari."
-                                    )}
-                                </Typography>
-                                <Box sx={{ display: "flex", gap: 2 }}>
-                                    <Button
-                                        variant="outlined"
-                                        href={route("contact")}
-                                        sx={{
-                                            borderColor: "white",
-                                            color: "white",
-                                            textTransform: "none",
-                                            borderRadius: "30px",
-                                            px: 3,
-                                            "&:hover": { borderColor: "#ccc", bgcolor: "rgba(255,255,255,0.1)" },
-                                        }}
-                                    >
-                                        {checkLang(locale, "Consultation Now", "Konsultasi Sekarang")}
-                                    </Button>
-                                    <Button
-                                        variant="text"
-                                        sx={{
-                                            color: "white",
-                                            textTransform: "none",
-                                            textDecoration: "underline",
-                                        }}
-                                    >
-                                        {checkLang(locale, "View More", "Lihat Lainnya")}
-                                    </Button>
+                        <Grid container spacing={4} alignItems="center">
+                            <Grid item xs={12} md={7}>
+                                <Box
+                                    sx={{
+                                        background: "linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%)",
+                                        backdropFilter: "blur(16px)",
+                                        WebkitBackdropFilter: "blur(16px)",
+                                        borderRadius: "30px",
+                                        p: { xs: 4, md: 6 },
+                                        border: "1px solid rgba(255, 255, 255, 0.1)",
+                                        borderTop: "1px solid rgba(255, 255, 255, 0.4)",
+                                        borderLeft: "1px solid rgba(255, 255, 255, 0.4)",
+                                        boxShadow: "0 8px 32px 0 rgba(0,0,0,0.4)"
+                                    }}
+                                >
+                                    <Typography variant="h3" sx={{ color: "white", fontWeight: 500, mb: 3, fontSize: { xs: "1.8rem", md: "2.3rem" }, lineHeight: 1.3, letterSpacing: "0.5px" }}>
+                                        {checkLang(
+                                            locale,
+                                            "Transfer Pricing\nDocumentation",
+                                            "Dokumentasi\nTransfer Pricing"
+                                        ).split("\n").map((line, i) => <span key={i} style={{ display: "block" }}>{line}</span>)}
+                                    </Typography>
+                                    <Typography sx={{ color: "#e2e8f0", fontSize: { xs: "1rem", md: "1.05rem" }, lineHeight: 1.7, letterSpacing: "0.5px", fontWeight: 300 }}>
+                                        {checkLang(
+                                            locale,
+                                            "is more than just administrative compliance. Proper preparation helps your company manage tax risks, substantiate your applied transfer pricing positions, and mitigate potential future disputes",
+                                            "bukan sekadar pemenuhan kewajiban administrasi. Penyusunan yang tepat dapat membantu perusahaan mengelola risiko pajak, mendukung posisi transfer pricing yang diterapkan, dan mengurangi potensi sengketa di kemudian hari."
+                                        )}
+                                    </Typography>
                                 </Box>
-                            </Box>
-                        </Box>
+                            </Grid>
+                            <Grid item xs={12} md={5} sx={{ display: "flex", flexDirection: "column", alignItems: { xs: "center", md: "center" }, gap: 3, justifyContent: "center" }}>
+                                <Button
+                                    variant="outlined"
+                                    href={route("contact")}
+                                    sx={{
+                                        borderColor: "rgba(255, 255, 255, 0.2)",
+                                        color: "white",
+                                        textTransform: "none",
+                                        borderRadius: "30px",
+                                        px: 6,
+                                        py: 1.5,
+                                        fontSize: "1rem",
+                                        fontWeight: 500,
+                                        background: "linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.0) 100%)",
+                                        backdropFilter: "blur(12px)",
+                                        WebkitBackdropFilter: "blur(12px)",
+                                        boxShadow: "0 8px 32px 0 rgba(0,0,0,0.3)",
+                                        borderTop: "1px solid rgba(255, 255, 255, 0.4)",
+                                        borderLeft: "1px solid rgba(255, 255, 255, 0.4)",
+                                        "&:hover": { borderColor: "white", background: "rgba(255,255,255,0.2)" },
+                                        width: { xs: "100%", sm: "220px" },
+                                        mr: { md: 8 }
+                                    }}
+                                >
+                                    {checkLang(locale, "Consult Now", "Consultation Now")}
+                                </Button>
+                                <Button
+                                    variant="outlined"
+                                    href={route("team")}
+                                    sx={{
+                                        borderColor: "rgba(255, 255, 255, 0.2)",
+                                        color: "white",
+                                        textTransform: "none",
+                                        borderRadius: "30px",
+                                        px: 6,
+                                        py: 1.5,
+                                        fontSize: "1rem",
+                                        fontWeight: 500,
+                                        background: "linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.0) 100%)",
+                                        backdropFilter: "blur(12px)",
+                                        WebkitBackdropFilter: "blur(12px)",
+                                        boxShadow: "0 8px 32px 0 rgba(0,0,0,0.3)",
+                                        borderTop: "1px solid rgba(255, 255, 255, 0.4)",
+                                        borderLeft: "1px solid rgba(255, 255, 255, 0.4)",
+                                        "&:hover": { borderColor: "white", background: "rgba(255,255,255,0.2)" },
+                                        width: { xs: "100%", sm: "220px" },
+                                        mr: { md: 8 }
+                                    }}
+                                >
+                                    Our Team
+                                </Button>
+                            </Grid>
+                        </Grid>
                     </Box>
                 </div>
             </Box>
 
             {/* Challenges Section */}
-            <Box sx={{ py: 8, bgcolor: "#fafafa" }}>
+            <Box sx={{ py: 10, bgcolor: "#ffffff" }}>
                 <div className="container">
-                    <Grid container spacing={4} alignItems="center">
-                        <Grid item xs={12} md={5}>
+                    <Grid container spacing={6} alignItems="center">
+                        <Grid item xs={12} md={6}>
                             <Typography
                                 sx={{
-                                    color: theme.palette.custom.darkBlue,
-                                    fontSize: { xs: "2rem", md: "2.5rem" },
-                                    fontWeight: 700,
+                                    color: "#111",
+                                    fontSize: { xs: "2rem", md: "2.8rem" },
+                                    fontWeight: 500,
                                     lineHeight: 1.2,
+                                    letterSpacing: "-0.5px",
+                                    mb: 4,
+                                    maxWidth: "500px"
                                 }}
                             >
                                 {checkLang(
                                     locale,
-                                    "Are You Facing These Transfer Pricing Challenges?",
-                                    "Apakah Perusahaan Anda Menghadapi Tantangan Transfer Pricing Berikut?"
-                                )}
+                                    "Are You Facing These\nTransfer Pricing Challenges?",
+                                    "Apakah Anda Menghadapi\nTantangan Transfer Pricing Ini?"
+                                ).split("\n").map((line, i) => <span key={i} style={{ display: "block" }}>{line}</span>)}
                             </Typography>
-                            <Box sx={{ mt: 4 }}>
+                            <Box sx={{ mt: 8 }}>
                                 <Button
-                                    variant="outlined"
+                                    variant="contained"
                                     href={route("contact")}
                                     sx={{
-                                        borderColor: theme.palette.custom.darkBlue,
-                                        color: theme.palette.custom.darkBlue,
+                                        bgcolor: "white",
+                                        color: "#111",
                                         borderRadius: "30px",
-                                        px: 4,
-                                        py: 1,
+                                        px: 5,
+                                        py: 1.5,
                                         textTransform: "none",
-                                        fontWeight: "bold",
+                                        fontWeight: 600,
+                                        fontSize: "1.05rem",
+                                        boxShadow: "0 15px 35px rgba(0,0,0,0.08)",
+                                        border: "1px solid #f9f9f9",
+                                        "&:hover": {
+                                            bgcolor: "#fafafa",
+                                            boxShadow: "0 20px 40px rgba(0,0,0,0.12)",
+                                        }
                                     }}
                                 >
                                     {checkLang(locale, "Consultation Now", "Konsultasi Sekarang")}
                                 </Button>
                             </Box>
                         </Grid>
-                        <Grid item xs={12} md={7}>
-                            <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                        <Grid item xs={12} md={6}>
+                            <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
                                 {[
                                     {
-                                        icon: <MdOutlineDescription size={32} />,
-                                        en: "Insufficient Tax Preparedness For Maintaining Transfer Pricing Documentation",
-                                        id: "Belum Menyusun Dokumen Transfer Pricing yang Dipersyaratkan",
+                                        icon: <FiFile size={22} />,
+                                        en1: "Have Not Yet Prepared the Mandatory",
+                                        en2: "Transfer Pricing Documentation",
+                                        id1: "Belum Menyusun Dokumentasi",
+                                        id2: "Transfer Pricing yang Dipersyaratkan",
                                     },
                                     {
-                                        icon: <MdOutlineAttachMoney size={32} />,
-                                        en: "Difficulty Determining Arm's Length Pricing for Affiliated Transactions",
-                                        id: "Kesulitan Menentukan Harga Wajar untuk Transaksi Afiliasi",
+                                        icon: <FiDollarSign size={22} />,
+                                        en1: "Difficulty Determining Arm's Length",
+                                        en2: "Pricing for Affiliated Transactions",
+                                        id1: "Kesulitan Menentukan Harga Wajar",
+                                        id2: "untuk Transaksi Afiliasi",
                                     },
                                     {
-                                        icon: <MdOutlineSearch size={32} />,
-                                        en: "Concerned About Facing Transfer Pricing Audits or Adjustments",
-                                        id: "Khawatir Menghadapi Pemeriksaan atau Koreksi Transfer Pricing",
+                                        icon: <FiSearch size={22} />,
+                                        en1: "Concerned About Facing",
+                                        en2: "Transfer Pricing Audits or Adjustments",
+                                        id1: "Khawatir Menghadapi Pemeriksaan ",
+                                        id2: "atau Koreksi Transfer Pricing",
                                     },
                                     {
-                                        icon: <MdOutlineAccessTime size={32} />,
-                                        en: "Limited Time and Internal Resources to Manage Transfer Pricing",
-                                        id: "Keterbatasan Waktu dan Sumber Daya untuk Mengelola Transfer Pricing",
+                                        icon: <FiClock size={22} />,
+                                        en1: "Limited Time and Internal",
+                                        en2: "Resources to Manage Transfer Pricing",
+                                        id1: "Keterbatasan Waktu dan Sumber Daya",
+                                        id2: "untuk Mengelola Transfer Pricing",
                                     },
                                 ].map((item, index) => (
-                                    <Box key={index} sx={{ display: "flex", alignItems: "center", gap: 3 }}>
+                                    <Box key={index} sx={{ display: "flex", alignItems: "center", gap: 3.5 }}>
                                         <Box
                                             sx={{
-                                                minWidth: "60px",
-                                                height: "60px",
+                                                minWidth: "75px",
+                                                height: "75px",
                                                 bgcolor: "white",
-                                                borderRadius: "15px",
+                                                borderRadius: "20px",
                                                 display: "flex",
                                                 alignItems: "center",
                                                 justifyContent: "center",
-                                                boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
-                                                color: theme.palette.custom.darkBlue,
+                                                boxShadow: "0 15px 35px rgba(0,0,0,0.06)",
+                                                border: "1px solid #fdfdfd",
+                                                color: "#222",
                                             }}
                                         >
                                             {item.icon}
                                         </Box>
-                                        <Typography sx={{ fontWeight: 600, color: "#333", fontSize: "1.1rem" }}>
-                                            {checkLang(locale, item.en, item.id)}
-                                        </Typography>
+                                        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+                                            <Typography sx={{ color: "#888", fontSize: "1.05rem", fontWeight: 400, letterSpacing: "0.2px" }}>
+                                                {checkLang(locale, item.en1, item.id1)}
+                                            </Typography>
+                                            <Typography sx={{ color: "#222", fontSize: "1.15rem", fontWeight: 700, letterSpacing: "0.2px" }}>
+                                                {checkLang(locale, item.en2, item.id2)}
+                                            </Typography>
+                                        </Box>
                                     </Box>
                                 ))}
                             </Box>
@@ -397,151 +458,196 @@ function TransferPricing() {
                 <div className="container">
                     <Typography
                         align="center"
-                        sx={{ color: "#777", mb: 1, letterSpacing: "2px", textTransform: "uppercase", fontSize: "0.9rem" }}
+                        sx={{ color: "#777", mb: 0.5, fontSize: "32px" }}
                     >
                         {checkLang(locale, "Ideatax's Role", "Peran Ideatax")}
                     </Typography>
                     <Typography
                         align="center"
                         sx={{
-                            color: theme.palette.custom.darkBlue,
-                            fontSize: { xs: "2rem", md: "2.5rem" },
-                            fontWeight: 700,
+                            color: "#111",
+                            fontSize: { xs: "1.8rem", md: "40px" },
+                            fontWeight: 500,
                             mb: 8,
                         }}
                     >
-                        {checkLang(locale, "as Your Trusted Partner", "Sebagai Partner Anda")}
+                        {checkLang(locale, "as Your Trusted Partner", "Sebagai Partner Tepercaya Anda")}
                     </Typography>
 
-                    <Grid container spacing={8}>
+                    <Grid container spacing={{ xs: 4, md: 8 }} justifyContent="center">
+                        {/* LEFT COLUMN */}
                         <Grid item xs={12} md={6}>
-                            <Typography align="center" sx={{ color: "#777", textTransform: "uppercase", fontSize: "0.8rem", mb: 1 }}>
-                                Transfer Pricing
-                            </Typography>
-                            <Typography align="center" sx={{ color: theme.palette.custom.darkBlue, fontSize: "1.5rem", fontWeight: "bold", mb: 6 }}>
-                                Documentation
-                            </Typography>
+                            <Box sx={{ textAlign: { xs: "left", md: "center" }, mb: 6 }}>
+                                <Typography sx={{ color: "#666", fontSize: { xs: "18px", md: "22px" }, fontWeight: 400, letterSpacing: "0.5px", mb: 0.2 }}>
+                                    Transfer Pricing
+                                </Typography>
+                                <Typography sx={{ color: "#000", fontSize: { xs: "28px", md: "40px" }, fontWeight: 500, letterSpacing: "0.5px" }}>
+                                    Documentation
+                                </Typography>
+                            </Box>
 
-                            <Box sx={{ position: "relative", ml: { xs: 4, md: 8 } }}>
+                            <Box sx={{ position: "relative", width: "100%" }}>
                                 {/* Vertical line */}
-                                <Box sx={{ position: "absolute", left: "9px", top: "10px", bottom: "10px", width: "2px", bgcolor: "#4caf50" }} />
+                                <Box sx={{ position: "absolute", left: { xs: "20px", md: "50%" }, transform: { xs: "none", md: "translateX(-50%)" }, top: { xs: "42px", md: "30px" }, bottom: "30px", width: "1px", bgcolor: "#ccc" }} />
 
                                 {[
-                                    { en: "Consultation", id: "Konsultasi", color: "#333" },
-                                    { en: "Transfer Pricing Analysis", id: "Analisis Transfer Pricing", color: "#4caf50" },
-                                    { en: "Benchmarking", id: "Benchmarking", color: "#4caf50" },
-                                    { en: "Transfer Pricing Documentation Preparation", id: "Penyusunan Transfer Pricing Documentation", color: "#4caf50" }
+                                    { text1: "", text2: "Consultation", id1: "", id2: "Konsultasi", color: "#111" },
+                                    { text1: "Transfer Pricing", text2: "Analysis", id1: "Analisis", id2: "Transfer Pricing", color: "#547345" },
+                                    { text1: "", text2: "Benchmarking", id1: "", id2: "Benchmarking", color: "#2e9a48" },
+                                    { text1: "Transfer Pricing Documentation", text2: "Preparation", id1: "Penyusunan", id2: "Transfer Pricing Documentation", color: "#68bc45" }
                                 ].map((step, idx) => (
-                                    <Box key={idx} sx={{ display: "flex", alignItems: "center", mb: 6, position: "relative" }}>
+                                    <Box key={idx} sx={{ display: "flex", mb: idx === 3 ? 0 : { xs: 6, md: 10 }, minHeight: "85px", alignItems: "center" }}>
                                         <Box sx={{
-                                            width: "20px", height: "20px", borderRadius: "50%", bgcolor: step.color,
-                                            position: "absolute", left: 0, zIndex: 2
-                                        }} />
-                                        <Typography sx={{ ml: 5, fontWeight: "bold", color: "#333", fontSize: "1.1rem" }}>
-                                            {checkLang(locale, step.en, step.id)}
-                                        </Typography>
+                                            width: { xs: "100%", md: "50%" },
+                                            textAlign: { xs: "left", md: "right" },
+                                            pl: { xs: "60px", md: 0 },
+                                            pr: { xs: 0, md: 5 },
+                                            position: "relative"
+                                        }}>
+                                            <Box sx={{
+                                                width: "20px", height: "20px", borderRadius: "50%", bgcolor: step.color,
+                                                position: "absolute", left: { xs: "10px", md: "auto" }, right: { xs: "auto", md: "-10px" }, top: "50%", transform: "translateY(-50%)", zIndex: 2
+                                            }} />
+                                            <Typography sx={{ color: "#777", fontSize: { xs: "16px", md: "18px" }, fontWeight: 400, lineHeight: 1.1, mb: 0.2 }}>
+                                                {checkLang(locale, step.text1, step.id1)}
+                                            </Typography>
+                                            <Typography sx={{ fontWeight: 500, color: "#000", fontSize: { xs: "20px", md: "24px" }, lineHeight: 1.1 }}>
+                                                {checkLang(locale, step.text2, step.id2)}
+                                            </Typography>
+                                        </Box>
+                                        <Box sx={{ width: { xs: "0%", md: "50%" }, display: { xs: "none", md: "block" } }} />
                                     </Box>
                                 ))}
                             </Box>
                         </Grid>
 
+                        {/* RIGHT COLUMN */}
                         <Grid item xs={12} md={6}>
-                            <Typography align="center" sx={{ color: "#777", textTransform: "uppercase", fontSize: "0.8rem", mb: 1 }}>
-                                Transfer Pricing
-                            </Typography>
-                            <Typography align="center" sx={{ color: theme.palette.custom.darkBlue, fontSize: "1.5rem", fontWeight: "bold", mb: 6 }}>
-                                Audit Assistance
-                            </Typography>
+                            <Box sx={{ textAlign: { xs: "left", md: "center" }, mb: 6 }}>
+                                <Typography sx={{ color: "#666", fontSize: { xs: "18px", md: "22px" }, fontWeight: 400, letterSpacing: "0.5px", mb: 0.2 }}>
+                                    Transfer Pricing
+                                </Typography>
+                                <Typography sx={{ color: "#000", fontSize: { xs: "28px", md: "40px" }, fontWeight: 500, letterSpacing: "0.5px" }}>
+                                    Audit Assistance
+                                </Typography>
+                            </Box>
 
-                            <Box sx={{ position: "relative", ml: { xs: 4, md: 8 } }}>
+                            <Box sx={{ position: "relative", width: "100%" }}>
                                 {/* Vertical line */}
-                                <Box sx={{ position: "absolute", left: "9px", top: "10px", bottom: "10px", width: "2px", bgcolor: "#e0e0e0" }} />
+                                <Box sx={{ position: "absolute", left: { xs: "20px", md: "50%" }, transform: { xs: "none", md: "translateX(-50%)" }, top: { xs: "42px", md: "30px" }, bottom: "30px", width: "1px", bgcolor: "#ccc" }} />
 
                                 {[
-                                    { en: "Consultation", id: "Konsultasi", color: "#333" },
-                                    { en: "Dispute Analysis", id: "Analisis Permasalahan", color: "#4caf50" },
-                                    { en: "Audit Representation", id: "Pendampingan Pemeriksaan", color: "#4caf50" },
-                                    { en: "Audit Resolution", id: "Penyelesaian Pemeriksaan", color: "#4caf50" }
+                                    { text1: "", text2: "Consultation", id1: "", id2: "Konsultasi", color: "#111" },
+                                    { text1: "Dispute", text2: "Analysis", id1: "Analisis", id2: "Permasalahan", color: "#547345" },
+                                    { text1: "Audit", text2: "Representation", id1: "Pendampingan", id2: "Pemeriksaan", color: "#2e9a48" },
+                                    { text1: "Audit", text2: "Resolution", id1: "Penyelesaian", id2: "Pemeriksaan", color: "#68bc45" }
                                 ].map((step, idx) => (
-                                    <Box key={idx} sx={{ display: "flex", alignItems: "center", mb: 6, position: "relative" }}>
+                                    <Box key={idx} sx={{ display: "flex", mb: idx === 3 ? 0 : { xs: 6, md: 10 }, minHeight: "85px", alignItems: "center" }}>
+                                        <Box sx={{ width: { xs: "0%", md: "50%" }, display: { xs: "none", md: "block" } }} />
                                         <Box sx={{
-                                            width: "20px", height: "20px", borderRadius: "50%", bgcolor: step.color,
-                                            position: "absolute", left: 0, zIndex: 2
-                                        }} />
-                                        <Typography sx={{ ml: 5, fontWeight: "bold", color: "#333", fontSize: "1.1rem" }}>
-                                            {checkLang(locale, step.en, step.id)}
-                                        </Typography>
+                                            width: { xs: "100%", md: "50%" },
+                                            textAlign: "left",
+                                            pl: { xs: "60px", md: 5 },
+                                            position: "relative"
+                                        }}>
+                                            <Box sx={{
+                                                width: "20px", height: "20px", borderRadius: "50%", bgcolor: step.color,
+                                                position: "absolute", left: { xs: "10px", md: "-10px" }, top: "50%", transform: "translateY(-50%)", zIndex: 2
+                                            }} />
+                                            <Typography sx={{ color: "#777", fontSize: { xs: "16px", md: "18px" }, fontWeight: 400, lineHeight: 1.1, mb: 0.2 }}>
+                                                {checkLang(locale, step.text1, step.id1)}
+                                            </Typography>
+                                            <Typography sx={{ fontWeight: 500, color: "#000", fontSize: { xs: "20px", md: "24px" }, lineHeight: 1.1 }}>
+                                                {checkLang(locale, step.text2, step.id2)}
+                                            </Typography>
+                                        </Box>
                                     </Box>
                                 ))}
                             </Box>
                         </Grid>
                     </Grid>
 
-                    <Box sx={{ textAlign: "center", mt: 4 }}>
+                    <Box sx={{ textAlign: "center", mt: 6 }}>
                         <Button
-                            variant="outlined"
+                            variant="contained"
                             href={route("contact")}
                             sx={{
-                                borderColor: "#ccc",
-                                color: "#555",
+                                bgcolor: "white",
+                                color: "#111",
                                 borderRadius: "30px",
-                                px: 4,
-                                py: 1,
+                                px: 5,
+                                py: 1.5,
                                 textTransform: "none",
-                                fontWeight: "bold",
+                                fontWeight: 600,
+                                fontSize: "1.05rem",
+                                boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
+                                border: "1px solid #f9f9f9",
+                                "&:hover": {
+                                    bgcolor: "#fafafa",
+                                    boxShadow: "0 15px 35px rgba(0,0,0,0.1)",
+                                }
                             }}
                         >
-                            {checkLang(locale, "Consultation Now", "Konsultasi Sekarang")}
+                            {checkLang(locale, "Consult Now", "Konsultasi Sekarang")}
                         </Button>
                     </Box>
                 </div>
             </Box>
 
             {/* Team Section */}
-            <Box sx={{ py: 8, bgcolor: "#fafafa" }}>
+            {/* PARTNERS / TEAM SLIDER SECTION */}
+            <Box sx={{ py: 10 }}>
                 <div className="container">
-                    <Typography sx={{ color: "#777", textTransform: "uppercase", fontSize: "0.9rem", mb: 1 }}>
-                        {checkLang(locale, "Why Ideatax", "Kenapa Ideatax")}
-                    </Typography>
-                    <Typography sx={{ color: theme.palette.custom.darkBlue, fontSize: "2rem", fontWeight: "bold", mb: 6 }}>
-                        {checkLang(locale, "Is Your Best Choice", "Adalah Pilihan Terbaik")}
-                    </Typography>
-
-                    <Grid container spacing={4} alignItems="center">
-                        <Grid item xs={12} md={6}>
-                            <img src={team} alt="Ideatax Partners" style={{ width: "100%", borderRadius: "20px" }} />
-                        </Grid>
-                        <Grid item xs={12} md={6}>
-                            <Typography sx={{ color: theme.palette.custom.darkBlue, fontSize: "1.5rem", fontWeight: "bold", mb: 2 }}>
-                                Partners
+                    <div className="row">
+                        <div className="col-12 mb-5">
+                            <Typography sx={{ color: "#555", fontSize: { xs: "1.1rem", md: "1.4rem" }, fontWeight: 400, mb: 0 }}>
+                                {checkLang(locale, "Why Ideatax", "Kenapa Ideatax")}
                             </Typography>
-                            <Typography sx={{ color: "#555", fontSize: "1.1rem", lineHeight: 1.6 }}>
-                                {checkLang(
-                                    locale,
-                                    "We value transparency, accountability, and clear communication with you and our stakeholders. We do our best for you.",
-                                    "Kami menjunjung tinggi transparansi, akuntabilitas, dan komunikasi yang jelas dengan Anda dan para pemangku kepentingan kami. Kami melakukan yang terbaik untuk Anda."
-                                )}
+                            <Typography sx={{ color: "#111", fontSize: { xs: "2.2rem", md: "2.8rem" }, fontWeight: 600, letterSpacing: "-0.5px" }}>
+                                {checkLang(locale, "Is Your Best Choice", "Adalah Pilihan Terbaik")}
                             </Typography>
-                        </Grid>
-                    </Grid>
-
-                    <Box sx={{ textAlign: "center", mt: 8 }}>
-                        <Button
-                            variant="outlined"
-                            href={route("contact")}
-                            sx={{
-                                borderColor: "#ccc",
-                                color: "#555",
-                                borderRadius: "30px",
-                                px: 4,
-                                py: 1,
-                                textTransform: "none",
-                                fontWeight: "bold",
-                            }}
-                        >
-                            {checkLang(locale, "Consultation Now", "Konsultasi Sekarang")}
-                        </Button>
-                    </Box>
+                        </div>
+                    </div>
+                    <div className="row">
+                        <Box sx={{ px: { xs: "1rem", md: "3rem" } }} className="col-12 position-relative">
+                            <Suspense fallback={<Skeleton variant="rectangular" width="100%" height={400} />}>
+                                <OurTeamSlider
+                                    checkLang={checkLang}
+                                    theme={theme}
+                                    locale={locale}
+                                    departments={departments}
+                                />
+                            </Suspense>
+                        </Box>
+                    </div>
+                    <div className="row">
+                        <Box className="col-12">
+                            <Box sx={{ textAlign: "center", mt: 6 }}>
+                                <Button
+                                    variant="contained"
+                                    href={route("contact")}
+                                    sx={{
+                                        bgcolor: "white",
+                                        color: "#111",
+                                        borderRadius: "30px",
+                                        px: 5,
+                                        py: 1.5,
+                                        textTransform: "none",
+                                        fontWeight: 600,
+                                        fontSize: "1.05rem",
+                                        boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
+                                        border: "1px solid #f9f9f9",
+                                        "&:hover": {
+                                            bgcolor: "#fafafa",
+                                            boxShadow: "0 15px 35px rgba(0,0,0,0.1)",
+                                        }
+                                    }}
+                                >
+                                    {checkLang(locale, "Consult Now", "Konsultasi Sekarang")}
+                                </Button>
+                            </Box>
+                        </Box>
+                    </div>
                 </div>
             </Box>
         </Guest>

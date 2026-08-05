@@ -20,7 +20,7 @@ const LanguageOption = ({ locale, currentLocale, href, label, flag }) => {
                     <Typography
                         sx={{
                             fontSize: "0.8rem",
-                            color: theme.palette.custom.white,
+                            color: theme.palette.custom.black || "#000",
                             letterSpacing: ".009em",
                             textTransform: "capitalize",
                             textDecoration: "none",
@@ -43,7 +43,7 @@ const LanguageOption = ({ locale, currentLocale, href, label, flag }) => {
                     href={href}
                     sx={{
                         fontSize: "0.8rem",
-                        color: theme.palette.custom.white,
+                        color: theme.palette.custom.black || "#000",
                         letterSpacing: ".009em",
                         textTransform: "capitalize",
                         textDecoration: "none",

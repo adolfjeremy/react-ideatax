@@ -8,6 +8,8 @@ use App\Models\Service;
 use Illuminate\Http\Request;
 use App\Models\ServiceCategory;
 use App\Models\CompanyProfile;
+use App\Models\Department;
+use Illuminate\Support\Facades\Cache;
 
 class ServiceController extends Controller
 {
@@ -42,6 +44,12 @@ class ServiceController extends Controller
 
     public function transferPricing()
     {
-        return Inertia::render('Services/TransferPricing/TransferPricing');
+        $departments = Cache::remember('home_departments', 3600, function () {
+            return Department::orderBy('order', 'asc')->get();
+        });
+
+        return Inertia::render('Services/TransferPricing/TransferPricing', [
+            'departments' => $departments
+        ]);
     }
 }
