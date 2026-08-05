@@ -283,6 +283,46 @@ function ServiceAccordion({ categorized, locale }) {
                                 </ListItemButton>
                             )}
 
+                            {category.id === 4 && (
+                                <ListItemButton
+                                    component="a"
+                                    href={checkLang(
+                                        locale,
+                                        route("transfer-pricing"),
+                                        route("transfer-pricing.id"),
+                                        route("transfer-pricing.jp"),
+                                        route("transfer-pricing.ch")
+                                    )}
+                                    key={`cat-${category.id}-transfer-pricing`}
+                                    sx={{
+                                        pl: 1,
+                                        justifyContent: "start",
+                                        gap: 1,
+                                    }}
+                                >
+                                    <Box>
+                                        <MdExpandMore />
+                                    </Box>
+                                    <ListItemText
+                                        sx={{
+                                            fontSize:"1.5rem",
+                                            fontWeight:"300",
+                                            letterSpacing: "12%",
+                                            lineHeight:"15px",
+                                            [theme.breakpoints.down("md")]: {
+                                                fontSize: "0.75rem",
+                                            },
+                                            color: theme.palette.custom.black,
+                                        }}
+                                        primary={checkLang(
+                                            locale,
+                                            "Transfer Pricing Documentation",
+                                            "Dokumentasi Transfer Pricing"
+                                        )}
+                                    />
+                                </ListItemButton>
+                            )}
+
                             {category.id === 6 && (
                                 <ListItemButton
                                     component="a"

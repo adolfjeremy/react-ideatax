@@ -50,16 +50,10 @@ function ExpertiseList({ checkLang, locale, t, theme }) {
                     isEven={false}
                     route={checkLang(
                         locale,
-                        route("service-detail", "transfer-pricing-documentation"),
-                        route(
-                            "service-detail.id",
-                            "transfer-pricing-documentation-tp-doc"
-                        ),
-                        route(
-                            "service-detail.jp",
-                            "yi-zhuan-jia-ge-wen-shu-tp-doc"
-                        ),
-                        route("service-detail.ch", "transfer-pricing-documentation")
+                        route("transfer-pricing"),
+                        route("transfer-pricing.id"),
+                        route("transfer-pricing.jp"),
+                        route("transfer-pricing.ch")
                     )}
                 />
                 <ExpertiseItem
