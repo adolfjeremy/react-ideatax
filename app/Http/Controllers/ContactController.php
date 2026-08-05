@@ -6,8 +6,8 @@ use App\Models\ConsultationMeetings;
 use App\Models\Page;
 use Inertia\Inertia;
 use App\Models\Service;
-use Illuminate\Http\Request;
-
+use App\Http\Requests\StoreContactRequest;
+use Illuminate\Support\Facades\Log;
 class ContactController extends Controller
 {
     public function index()
@@ -20,15 +20,28 @@ class ContactController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreContactRequest $request)
     {
-        $data = $request->all();
+        try {
+            $data = $request->validated();
 
-        ConsultationMeetings::create($data);
+            ConsultationMeetings::create($data);
 
-        return redirect()->back()->with([
-            'message' => "Meeting schedule seted",
-            'type' => 'success'
-        ]);
+            return redirect()->back()->with([
+                'message' => "Meeting schedule set successfully",
+                'type' => 'success'
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Failed to store contact us submission.', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'data' => $request->all()
+            ]);
+
+            return redirect()->back()->with([
+                'message' => "An unexpected error occurred. Please try again later.",
+                'type' => 'error'
+            ]);
+        }
     }
 }

@@ -45,8 +45,10 @@ function Contact() {
             onStart: () => {
                 toggleSpinner(true);
             },
-            onSuccess: () => {
-                reset();
+            onSuccess: (page) => {
+                if (page.props.flashMessage?.type === 'success') {
+                    reset();
+                }
                 toggleSpinner(false);
                 toggleAlert(true);
             },
@@ -160,6 +162,7 @@ function Contact() {
                                     }
                                     required
                                 />
+                                {errors.name && <div className="text-danger small mt-1">{errors.name}</div>}
                             </div>
                             <div className="mb-3">
                                 <label
@@ -179,6 +182,7 @@ function Contact() {
                                     }
                                     required
                                 />
+                                {errors.email && <div className="text-danger small mt-1">{errors.email}</div>}
                             </div>
                             <div>
                                 <label
@@ -198,6 +202,7 @@ function Contact() {
                                     }
                                     required
                                 />
+                                {errors.phone && <div className="text-danger small mt-1">{errors.phone}</div>}
                             </div>
                         </div>
                         <div className="col-12 col-md-6 col-lg-4">
@@ -219,6 +224,7 @@ function Contact() {
                                     }
                                     required
                                 />
+                                {errors.company && <div className="text-danger small mt-1">{errors.company}</div>}
                             </div>
                             <div className="mb-3">
                                 <label
@@ -259,13 +265,8 @@ function Contact() {
                                             )}
                                         </MenuItem>
                                     ))}
-                                    <MenuItem value="Tax Audit Assistance">Tax Audit Assistance</MenuItem>
-                                    <MenuItem value="Annual Tax Return Reporting Service For Corporations And Individuals">Annual Tax Return Reporting Service For Corporations And Individuals</MenuItem>
-                                    <MenuItem value="Tax Refund Assistance">Tax Refund Assistance</MenuItem>
-                                    <MenuItem value="SP2DK Assistance">SP2DK Assistance</MenuItem>
-                                    <MenuItem value="Tax Planning">Tax Planning</MenuItem>
-                                    <MenuItem value="Authorized Economic Operator">Authorized Economic Operator</MenuItem>
                                 </TextField>
+                                {errors.service_id && <div className="text-danger small mt-1">{errors.service_id}</div>}
                             </div>
                             <div className="mb-3">
                                 <label
@@ -315,6 +316,7 @@ function Contact() {
                                         {checkLang(locale, "Reference", "Referensi", "リファレンス", "参考")}
                                     </MenuItem>
                                 </TextField>
+                                {errors.source && <div className="text-danger small mt-1">{errors.source}</div>}
                             </div>
                         </div>
                         <div className="col-12 col-lg-4">
@@ -379,6 +381,7 @@ function Contact() {
                                     }
                                     required
                                 />
+                                {errors.description && <div className="text-danger small mt-1">{errors.description}</div>}
                             </div>
                             <Button
                                 id="btn-schedule-meeting"
