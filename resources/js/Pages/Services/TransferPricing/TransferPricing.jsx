@@ -155,8 +155,8 @@ function TransferPricing() {
                             <Box
                                 sx={{
                                     position: "absolute",
-                                    top: "5%",
-                                    right: "15%",
+                                    top: "20%",
+                                    right: "10%",
                                     bgcolor: "rgba(255, 255, 255, 0.9)",
                                     backdropFilter: "blur(5px)",
                                     color: "#000",
@@ -173,7 +173,7 @@ function TransferPricing() {
                             <Box
                                 sx={{
                                     position: "absolute",
-                                    top: "30%",
+                                    top: "38%",
                                     right: "35%",
                                     bgcolor: "rgba(255, 255, 255, 0.9)",
                                     backdropFilter: "blur(5px)",
@@ -191,8 +191,8 @@ function TransferPricing() {
                             <Box
                                 sx={{
                                     position: "absolute",
-                                    top: "55%",
-                                    right: "5%",
+                                    top: "56%",
+                                    right: "10%",
                                     bgcolor: "rgba(255, 255, 255, 0.9)",
                                     backdropFilter: "blur(5px)",
                                     color: "#000",
@@ -209,7 +209,7 @@ function TransferPricing() {
                             <Box
                                 sx={{
                                     position: "absolute",
-                                    top: "80%",
+                                    top: "74%",
                                     right: "35%",
                                     bgcolor: "rgba(255, 255, 255, 0.9)",
                                     backdropFilter: "blur(5px)",
