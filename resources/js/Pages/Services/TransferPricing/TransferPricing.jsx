@@ -146,7 +146,7 @@ function TransferPricing() {
                             >
                                 {checkLang(
                                     locale,
-                                    "Consultation Now",
+                                    "Consult Now",
                                     "Konsultasi Sekarang"
                                 )}
                             </Button>
@@ -298,6 +298,7 @@ function TransferPricing() {
                                         py: 1.5,
                                         fontSize: "1rem",
                                         fontWeight: 500,
+                                        whiteSpace: "nowrap",
                                         background: "linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.0) 100%)",
                                         backdropFilter: "blur(12px)",
                                         WebkitBackdropFilter: "blur(12px)",
@@ -305,11 +306,11 @@ function TransferPricing() {
                                         borderTop: "1px solid rgba(255, 255, 255, 0.4)",
                                         borderLeft: "1px solid rgba(255, 255, 255, 0.4)",
                                         "&:hover": { borderColor: "white", background: "rgba(255,255,255,0.2)" },
-                                        width: { xs: "100%", sm: "220px" },
+                                        width: { xs: "100%", sm: "max-content" },
                                         mr: { md: 8 }
                                     }}
                                 >
-                                    {checkLang(locale, "Consult Now", "Consultation Now")}
+                                    {checkLang(locale, "Consult Now", "Konsultasi Sekarang")}
                                 </Button>
                                 <Button
                                     variant="outlined"
