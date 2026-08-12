@@ -136,6 +136,7 @@ function TransferPricing() {
                                     textTransform: "none",
                                     fontWeight: 600,
                                     fontSize: "1rem",
+                                    whiteSpace: "nowrap",
                                     boxShadow: "0 10px 25px rgba(0,0,0,0.05)",
                                     "&:hover": {
                                         bgcolor: "#fafafa",
