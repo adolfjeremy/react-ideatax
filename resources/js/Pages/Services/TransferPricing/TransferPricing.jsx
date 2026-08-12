@@ -146,7 +146,7 @@ function TransferPricing() {
                                 {checkLang(
                                     locale,
                                     "Consultation Now",
-                                    "Consultation Now"
+                                    "Konsultasi Sekarang"
                                 )}
                             </Button>
                         </div>
