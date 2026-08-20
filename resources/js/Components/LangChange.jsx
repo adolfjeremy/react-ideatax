@@ -26,7 +26,13 @@ function LangChange({ en, id, jp, ch }) {
                 aria-haspopup="true"
                 aria-expanded={open ? "true" : undefined}
                 onClick={handleClick}
-                sx={{ backgroundColor: theme.palette.custom.yellow }}
+                sx={{
+                    backgroundColor: theme.palette.custom.yellow,
+                    color: "#000 !important",
+                    "&:hover": {
+                        backgroundColor: theme.palette.custom.yellow,
+                    },
+                }}
             >
                 {locale === "en" && (
                     <LanguageOption

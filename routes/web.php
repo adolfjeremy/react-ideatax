@@ -123,8 +123,8 @@ Route::prefix('id')
         Route::get('/tax-updates/{slug}', [TaxUpdateController::class, 'detail'])->name('update-detail.id');
 
         Route::get('/careers', [CareerController::class, 'index'])->name('career.id');
-        Route::get('/careers/{slug}', [CareerController::class, 'detail'])->name('career-detail.id');
         Route::get('/careers/life-at-ideatax', [CareerController::class, 'life'])->name('life-at-ideatax.id');
+        Route::get('/careers/{slug}', [CareerController::class, 'detail'])->name('career-detail.id');
         Route::get('/contact', [ContactController::class, 'index'])->name('contact.id');
     });
 
@@ -155,8 +155,8 @@ Route::prefix('jp')
         Route::get('/tax-updates/{slug_jpn}', [TaxUpdateController::class, 'detail'])->name('update-detail.jp');
 
         Route::get('/careers', [CareerController::class, 'index'])->name('career.jp');
-        Route::get('/careers/{slug_jpn}', [CareerController::class, 'detail'])->name('career-detail.jp');
         Route::get('/careers/life-at-ideatax', [CareerController::class, 'life'])->name('life-at-ideatax.jp');
+        Route::get('/careers/{slug_jpn}', [CareerController::class, 'detail'])->name('career-detail.jp');
         Route::get('/contact', [ContactController::class, 'index'])->name('contact.jp');
     });
 

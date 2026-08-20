@@ -20,7 +20,7 @@ const LanguageOption = ({ locale, currentLocale, href, label, flag }) => {
                     <Typography
                         sx={{
                             fontSize: "0.8rem",
-                            color: theme.palette.custom.black || "#000",
+                            color: "#000 !important",
                             letterSpacing: ".009em",
                             textTransform: "capitalize",
                             textDecoration: "none",
@@ -30,7 +30,7 @@ const LanguageOption = ({ locale, currentLocale, href, label, flag }) => {
                             justifyContent: "space-between",
                             width: "100%",
                             "&:hover": {
-                                color: theme.palette.custom.yellow,
+                                color: "#000 !important",
                             },
                         }}
                     >
@@ -43,7 +43,7 @@ const LanguageOption = ({ locale, currentLocale, href, label, flag }) => {
                     href={href}
                     sx={{
                         fontSize: "0.8rem",
-                        color: theme.palette.custom.black || "#000",
+                        color: "#000 !important",
                         letterSpacing: ".009em",
                         textTransform: "capitalize",
                         textDecoration: "none",
