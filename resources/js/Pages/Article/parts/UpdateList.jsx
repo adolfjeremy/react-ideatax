@@ -8,7 +8,7 @@ function UpdateList({ updates, locale, theme }) {
     return (
         <>
             {updates.data.map((item) => (
-                <div className="col-12 mt-4">
+                <div className="col-12 mt-4" key={item.id}>
                     <ArticleItem
                     key={item.id}
                     title={item.title}

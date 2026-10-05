@@ -8,7 +8,7 @@ function ArticleLists({ articles, locale, theme }) {
     return (
         <>
             {articles.data.map((item) => (
-                <div className="col-12 mt-4">
+                <div className="col-12 mt-4" key={item.id}>
                     <ArticleItem
                     key={item.id}
                     title={item.title}

@@ -22,6 +22,7 @@ import CustomDropdown from "../Team/Detail/CustomDropdown";
 import RegulationList from "../Home/parts/RegulationList";
 import ArticleHeroSlider from "./parts/ArticleHeroSlider";
 import ArticleLists from "./parts/ArticleLists";
+import AdvisoryLists from "./parts/AdvisoryLists";
 import checkLang from "@/utils/checkLang";
 import ComplexPaginaton from "@/Components/ComplexPaginaton";
 import { useTranslation } from "react-i18next";
@@ -63,7 +64,7 @@ const CustomInput = styled(InputBase)(({ theme }) => ({
 }));
 
 function Article() {
-    const { locale, page, latest, articles, article_categories, taxupdate_categories, filters, updates, regulations } =
+    const { locale, page, latest, articles, article_categories, taxupdate_categories, filters, updates, regulations, advisories } =
         usePage().props;
     const theme = useTheme();
     const { t } = useTranslation();
@@ -83,6 +84,10 @@ function Article() {
         {
             name:"Insight",
             id: "Insight",
+        },
+        {
+            name: "Advisory Perspective",
+            id: "Advisory Perspective",
         },
         {
             name: "Library",
@@ -350,6 +355,59 @@ function Article() {
                                     <ComplexPaginaton
                                         currentPage={updates.current_page}
                                         lastPage={updates.last_page}
+                                        onPageChange={(page) => {
+                                            router.get(
+                                                checkLang(
+                                                    locale,
+                                                    route("publications"),
+                                                    route("publications.id"),
+                                                    route("publications.jp"),
+                                                    route("publications.ch")
+                                                ),
+                                                { page },
+                                                {
+                                                    preserveState: true,
+                                                }
+                                            );
+                                        }}
+                                    />
+                                </div>
+                            </>
+                        )
+                    }
+                    {
+                        (publicationType == "Advisory Perspective" || publicationType == "all") && advisories && (
+                            <>
+                                <div className="row mt-4">
+                                    <div className="col-12 col-md-6">
+                                        <Typography
+                                            sx={{
+                                                color: theme.palette.custom.black,
+                                                fontSize: "3rem",
+                                                fontWeight: 700,
+                                                [theme.breakpoints.down("sm")]: {
+                                                    fontSize: "1.6rem",
+                                                },
+                                                lineHeight: "1.17857248em",
+                                                letterSpacing: "0.009em",
+                                            }}
+                                            variant="h2"
+                                        >
+                                            {t("advisoryHead", { defaultValue: "Advisory Perspective" })}
+                                        </Typography>
+                                    </div>
+                                </div>
+                                <div className="row mt-4">
+                                    <AdvisoryLists
+                                        advisories={advisories}
+                                        locale={locale}
+                                        theme={theme}
+                                    />
+                                </div>
+                                <div className="row my-5">
+                                    <ComplexPaginaton
+                                        currentPage={advisories.current_page}
+                                        lastPage={advisories.last_page}
                                         onPageChange={(page) => {
                                             router.get(
                                                 checkLang(

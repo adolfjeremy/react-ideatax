@@ -11,6 +11,7 @@ use App\Models\TaxUpdate;
 use App\Models\TaxUpdateCategory;
 use App\Models\Regulation;
 use App\Models\Comment;
+use App\Models\Advisory;
 use Illuminate\Http\Request;
 
 class PublicationController extends Controller
@@ -82,11 +83,19 @@ class PublicationController extends Controller
         ->select('id', 'document', "{$titleColumn} as title", "{$slugColumn} as slug", 'created_at', 'published_at')
         ->latest()->paginate(10)->withQueryString();
 
-    // 8. Data Master Kategori untuk Dropdown Pemilih
+    // 8. 🔹 Query: ADVISORIES (Selalu dieksekusi)
+    $highlightColumn = "highlight{$suffix}";
+    $advisories = Advisory::query()->published()
+        ->when($search, fn($q) => $q->where($titleColumn, 'like', "%{$search}%"))
+        ->select('id', "{$titleColumn} as title", "{$highlightColumn} as highlight", 'slug', 'slug_eng', 'slug_jpn', 'created_at', 'published_at', 'team_id')
+        ->with('team:id,name,position_id,profile_picture', 'team.position:id,name,name_eng')
+        ->latest()->paginate(9)->withQueryString();
+
+    // 9. Data Master Kategori untuk Dropdown Pemilih
     $article_categories = ArticleCategory::select('id', "title as name")->orderBy('title')->get();
     $taxupdate_categories = TaxUpdateCategory::select('id', "title as name")->orderBy('title')->get();
 
-    // 9. Kirim Payload ke Inertia View
+    // 10. Kirim Payload ke Inertia View
     return Inertia::render('Article/Article', [
         "latest"               => $latest,
         "article_categories"   => $article_categories,
@@ -94,6 +103,7 @@ class PublicationController extends Controller
         "articles"             => $articles,
         "updates"              => $updates,
         "regulations"          => $regulations,
+        "advisories"           => $advisories,
         "page"                 => $page,
         "filters"              => [
             "search"            => $search,
