@@ -30,6 +30,7 @@ function Contact() {
     const { toggleSpinner } = useContext(SpinnerContext);
     const { toggleAlert } = useContext(AlertContext);
     const { data, setData, post, processing, errors, reset } = useForm({
+        salutation: "",
         name: "",
         email: "",
         phone: "",
@@ -39,6 +40,8 @@ function Contact() {
         service_id: "",
         source: "",
     });
+    const salutationOptions =
+        locale === "id" ? ["Bapak", "Ibu"] : ["Mr", "Mrs", "Ms"];
     const onHandleSubmit = (e) => {
         e.preventDefault();
         post(route("contact-store"), {
@@ -145,24 +148,70 @@ function Contact() {
                     <form onSubmit={onHandleSubmit} className="row mt-4">
                         <div className="col-12 col-md-6 col-lg-4">
                             <div className="mb-3">
-                                <label
-                                    htmlFor="name"
-                                    className="form-label fw-bold"
-                                >
-                                    {t("contactName")}
-                                </label>
-                                <TextField
-                                    fullWidth
-                                    size="small"
-                                    type="text"
-                                    name="name"
-                                    value={data.name}
-                                    onChange={(e) =>
-                                        setData("name", e.target.value)
-                                    }
-                                    required
-                                />
-                                {errors.name && <div className="text-danger small mt-1">{errors.name}</div>}
+                                <div className="d-flex gap-2">
+                                    <div style={{ width: "105px", flexShrink: 0 }}>
+                                        <label
+                                            htmlFor="salutation-select"
+                                            className="form-label fw-bold"
+                                        >
+                                            {checkLang(locale, "Title", "Sapaan", "敬称", "称谓")}
+                                        </label>
+                                        <TextField
+                                            select
+                                            fullWidth
+                                            size="small"
+                                            id="salutation-select"
+                                            name="salutation"
+                                            value={data.salutation}
+                                            onChange={(e) =>
+                                                setData("salutation", e.target.value)
+                                            }
+                                            required
+                                            SelectProps={{
+                                                MenuProps: {
+                                                    disableScrollLock: true,
+                                                    sx: { zIndex: 6000 },
+                                                },
+                                            }}
+                                        >
+                                            {salutationOptions.map((option) => (
+                                                <MenuItem key={option} value={option}>
+                                                    {option}
+                                                </MenuItem>
+                                            ))}
+                                        </TextField>
+                                        {errors.salutation && (
+                                            <div className="text-danger small mt-1">
+                                                {errors.salutation}
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className="flex-grow-1">
+                                        <label
+                                            htmlFor="name"
+                                            className="form-label fw-bold"
+                                        >
+                                            {t("contactName")}
+                                        </label>
+                                        <TextField
+                                            fullWidth
+                                            size="small"
+                                            type="text"
+                                            id="name"
+                                            name="name"
+                                            value={data.name}
+                                            onChange={(e) =>
+                                                setData("name", e.target.value)
+                                            }
+                                            required
+                                        />
+                                        {errors.name && (
+                                            <div className="text-danger small mt-1">
+                                                {errors.name}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
                             </div>
                             <div className="mb-3">
                                 <label

@@ -8,6 +8,8 @@ class ConsultationMeetings extends Model
 {
     protected $fillable = [
         'name',
+        'salutation',
+        'gender',
         'email',
         'phone',
         'company',

@@ -22,6 +22,7 @@ class StoreContactRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'salutation' => 'required|string|in:Mr,Mrs,Ms,Bapak,Ibu',
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:255',

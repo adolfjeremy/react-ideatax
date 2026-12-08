@@ -9,9 +9,17 @@ import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Typography, 
 function ConsultationMeeting() {
     const { meetings } = usePage().props;
     const [viewData, setViewData] = useState(null);
+    const formatGender = (item) => {
+        if (item.gender && item.salutation) {
+            return `${item.gender} (${item.salutation})`;
+        }
+        return item.gender || item.salutation || "-";
+    };
+
     const modifiedMeetings = meetings.map((item) => {
         return {
             ...item,
+            genderDisplay: formatGender(item),
             inputDate: formatDate(item.created_at),
             scheduleDate: formatDate(item.schedule),
             serviceTitle: item.service?.title_eng,
@@ -23,6 +31,11 @@ function ConsultationMeeting() {
             field: "name",
             headerName: "Name",
             flex: 0.6,
+        },
+        {
+            field: "genderDisplay",
+            headerName: "Gender",
+            flex: 0.45,
         },
         {
             field: "email",
@@ -95,6 +108,9 @@ function ConsultationMeeting() {
                             <Grid item xs={12} sm={6}>
                                 <Typography variant="subtitle2" color="textSecondary">Name</Typography>
                                 <Typography variant="body1" gutterBottom>{viewData.name}</Typography>
+
+                                <Typography variant="subtitle2" color="textSecondary">Gender</Typography>
+                                <Typography variant="body1" gutterBottom>{viewData.genderDisplay}</Typography>
                                 
                                 <Typography variant="subtitle2" color="textSecondary">Email</Typography>
                                 <Typography variant="body1" gutterBottom>{viewData.email}</Typography>

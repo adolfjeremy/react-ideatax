@@ -24,6 +24,7 @@ class ContactController extends Controller
     {
         try {
             $data = $request->validated();
+            $data['gender'] = in_array($data['salutation'], ['Mr', 'Bapak'], true) ? 'Male' : 'Female';
 
             ConsultationMeetings::create($data);
 
